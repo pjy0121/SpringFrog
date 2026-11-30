@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>비 오는 날의 봄개구리 · SpringFrog in the Rain</title>
   <meta name="description" content="떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가는 봄개구리. 설치 없이 웹에서 바로 플레이하세요.">
-  <meta name="theme-color" content="#0f1b33">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://springfrog.netlify.app/">
   <meta property="og:title" content="비 오는 날의 봄개구리 · SpringFrog in the Rain">
@@ -18,87 +18,65 @@
 </head>
 <body>
   <header class="nav" id="nav">
-    <div class="wrap">
-      <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span>봄개구리</span></a>
-      <nav class="links" aria-label="페이지 안내">
-        <a href="#trailer">예고편</a>
-        <a href="#game">게임 소개</a>
-        <a href="#screens">게임 화면</a>
-        <a href="#friends">캐릭터</a>
-      </nav>
-      <a class="btn btn-play cta-small" href="https://springfrog-e2d6e.web.app/play">플레이</a>
-    </div>
+    <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span>봄개구리</span></a>
+    <nav class="links" aria-label="페이지 안내">
+      <a href="#trailer">예고편</a>
+      <a href="#game">게임 소개</a>
+      <a href="#screens">게임 화면</a>
+      <a href="#friends">캐릭터</a>
+    </nav>
+    <a class="btn btn-solid btn-small" href="https://springfrog-e2d6e.web.app/play">플레이</a>
   </header>
 
   <main id="top">
     <section class="hero" aria-label="소개">
-      <div class="rain" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="media">
-          <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="static/site/hero_poster.jpg" aria-hidden="true">
-            <source src="static/site/hero_loop.mp4" type="video/mp4">
-          </video>
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="static/site/hero_dawn.jpg" aria-hidden="true">
+        <source src="static/site/hero_dawn.mp4" type="video/mp4">
+      </video>
+      <div class="hero-copy">
+        <div class="hero-text">
+          <p class="kicker">SPRINGFROG IN THE RAIN</p>
+          <h1>비 오는 날의 봄개구리</h1>
+          <p class="tagline">떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가요.</p>
         </div>
-        <div class="copy">
-          <p class="kicker">비 오는 날의 봄개구리</p>
-          <img class="logo" src="static/trailer/titlelogo.png" alt="SpringFrog in the Rain">
-          <p class="tagline">떨어지는 날씨 적을 피해 발판을 딛고<br>하늘 끝까지 올라가요.</p>
-          <div class="actions">
-            <a class="btn btn-play" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
-            <a class="btn btn-ghost" href="#trailer">▶ 예고편 보기</a>
-          </div>
-          <p class="note">설치 없이 PC와 휴대폰 브라우저에서 · Android·iOS 앱은 준비 중이에요</p>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#trailer" aria-label="아래로"></a>
-    </section>
-
-    <section class="trailer" id="trailer">
-      <div class="wrap center">
-        <span class="eyebrow">예고편</span>
-        <h2 class="title">새침이의 저녁 식사</h2>
-        <p class="lead">배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기</p>
-        <div class="player reveal">
-          <video controls playsinline preload="metadata" poster="static/trailer/film1_poster.jpg">
-            <source src="static/trailer/film1_web_720p.mp4" type="video/mp4">
-          </video>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
+          <button class="btn btn-line" type="button" data-trailer>▶ 예고편 전체 보기</button>
         </div>
       </div>
     </section>
 
-    <section class="features" id="game">
+    <section class="block trailer" id="trailer">
       <div class="wrap">
-        <div class="center">
-          <span class="eyebrow">게임 소개</span>
-          <h2 class="title">이런 게임이에요</h2>
-          <p class="lead">혼자 하기로 기록을 세워 주간 랭킹에 오르고, 함께하기에서 다른 사람들과 겨뤄요.</p>
-        </div>
-        <div class="grid">
-          <article class="card reveal">
-            <div class="shot"><img src="static/site/f-climb.jpg" alt="절벽 사이를 벽 점프로 오르는 친구들" loading="lazy"></div>
-            <div class="body"><h3>하늘 끝까지 올라가기</h3><p>점프, 벽 붙기, 벽 점프, 급강하로 발판을 딛고 스테이지 끝 포탈까지 올라가요.</p></div>
-          </article>
-          <article class="card reveal">
-            <div class="shot"><img src="static/site/f-enemy.jpg" alt="물방울 적을 피하는 판다" loading="lazy"></div>
-            <div class="body"><h3>날씨 적 피하기</h3><p>물방울, 물폭탄, 눈덩이, 돌, 꽃잎, 무지개 유령. 하늘에서 떨어지고 날아오는 적을 피하세요.</p></div>
-          </article>
-          <article class="card reveal">
-            <div class="shot"><img src="static/site/f-items.jpg" alt="우산을 든 친구들" loading="lazy"></div>
-            <div class="body"><h3>아이템으로 위기 넘기기</h3><p>우산, 무적, 모래시계, 거품 보호막, 날개. 아이템을 먹고 비 오는 하늘을 버텨요.</p></div>
-          </article>
-          <article class="card reveal">
-            <div class="shot"><img src="static/site/f-race.jpg" alt="포탈을 향해 달리는 개구리와 새침이" loading="lazy"></div>
-            <div class="body"><h3>함께하기 경쟁전</h3><p>7~30명이 같은 스테이지를 동시에 올라요. 포탈에 닿아야 다음 판, 결승에서는 1위만 우승해요.</p></div>
-          </article>
+        <p class="kicker">TRAILER</p>
+        <h2>새침이의 저녁 식사</h2>
+        <p class="sub">배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기 · 47초</p>
+        <button class="poster" type="button" data-trailer aria-label="예고편 재생">
+          <img src="static/trailer/film1_poster.jpg" alt="해 뜰 녘 우산 아래 나란히 앉은 봄개구리와 새침이" loading="lazy">
+          <span class="play-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="block game" id="game">
+      <div class="wrap">
+        <p class="kicker">GAME</p>
+        <h2>이런 게임이에요</h2>
+        <p class="sub">혼자 하기로 기록을 세워 주간 랭킹에 오르고, 함께하기에서 다른 사람들과 겨뤄요.</p>
+        <div class="tiles">
+          <article class="tile reveal"><img src="static/site/f-climb.jpg" alt="" loading="lazy"><div class="cap"><h3>하늘 끝까지 올라가기</h3><p>점프, 벽 붙기, 벽 점프, 급강하로 발판을 딛고 스테이지 끝 포탈까지.</p></div></article>
+          <article class="tile reveal"><img src="static/site/f-enemy.jpg" alt="" loading="lazy"><div class="cap"><h3>날씨 적 피하기</h3><p>물방울, 물폭탄, 눈덩이, 돌, 꽃잎, 무지개 유령이 하늘에서 떨어지고 날아와요.</p></div></article>
+          <article class="tile reveal"><img src="static/site/f-items.jpg" alt="" loading="lazy"><div class="cap"><h3>아이템으로 위기 넘기기</h3><p>우산, 무적, 모래시계, 거품 보호막, 날개로 비 오는 하늘을 버텨요.</p></div></article>
+          <article class="tile reveal"><img src="static/site/f-race.jpg" alt="" loading="lazy"><div class="cap"><h3>함께하기 경쟁전</h3><p>7~30명이 같은 스테이지를 동시에 올라요. 결승에서는 1위만 우승.</p></div></article>
         </div>
       </div>
     </section>
 
-    <section class="screens" id="screens">
-      <div class="wrap center">
-        <span class="eyebrow">게임 화면</span>
-        <h2 class="title">실제 게임은 이런 모습이에요</h2>
-        <p class="lead">예고편과 그림은 3D로 그렸어요. 실제 게임은 이런 2D 화면이에요.</p>
+    <section class="block screens" id="screens">
+      <div class="wrap">
+        <p class="kicker">SCREENS</p>
+        <h2>실제 게임은 이렇게 생겼어요</h2>
+        <p class="sub">예고편과 그림은 3D로 그렸어요. 실제 게임은 이런 2D 화면이에요.</p>
         <div class="phones">
           <figure class="phone reveal"><img src="static/site/s-title.jpg" alt="게임 첫 화면" loading="lazy"><figcaption>첫 화면</figcaption></figure>
           <figure class="phone reveal"><img src="static/site/s-stage.jpg" alt="스테이지 1 플레이 화면" loading="lazy"><figcaption>스테이지 1</figcaption></figure>
@@ -108,29 +86,35 @@
     </section>
 
     <section class="friends" id="friends">
-      <div class="wrap center">
-        <span class="eyebrow">캐릭터</span>
-        <h2 class="title">캐릭터 13종과 함께</h2>
-        <p class="lead">봄개구리와 친구들 가운데 마음에 드는 캐릭터를 골라 올라가요.</p>
-        <div class="lineup reveal"><img src="static/site/lineup.jpg" alt="봄개구리와 친구 캐릭터들" loading="lazy"></div>
+      <img class="friends-bg" src="static/site/lineup-wide.jpg" alt="우산 아래 모인 봄개구리와 친구 캐릭터들" loading="lazy">
+      <div class="friends-copy">
+        <p class="kicker">CHARACTERS</p>
+        <h2>캐릭터 13종</h2>
+        <p class="sub">봄개구리와 친구들 가운데 마음에 드는 캐릭터를 골라 올라가요.</p>
       </div>
     </section>
 
     <section class="closing">
-      <div class="wrap">
-        <h2 class="title">오늘도 비가 와요</h2>
-        <p class="lead">우산 챙기고, 봄개구리와 함께 하늘 끝까지 올라가 볼까요?</p>
-        <a class="btn btn-play" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
+      <img class="closing-bg" src="static/site/closing.jpg" alt="" loading="lazy">
+      <div class="closing-copy">
+        <h2>오늘도 비가 와요</h2>
+        <p class="sub">우산 챙기고, 봄개구리와 함께 하늘 끝까지 올라가 볼까요?</p>
+        <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
+        <p class="note">설치 없이 PC와 휴대폰 브라우저에서 · Android·iOS 앱은 준비 중이에요</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <span>© 비 오는 날의 봄개구리</span>
-      <span><a href="https://springfrog-e2d6e.web.app/privacy">개인정보처리방침</a> · <a href="https://springfrog-e2d6e.web.app/delete-account">계정 삭제 안내</a></span>
-    </div>
+    <span>© 비 오는 날의 봄개구리</span>
+    <span><a href="https://springfrog-e2d6e.web.app/privacy">개인정보처리방침</a> · <a href="https://springfrog-e2d6e.web.app/delete-account">계정 삭제 안내</a></span>
   </footer>
+
+  <dialog class="theater" id="theater" aria-label="예고편">
+    <button class="close" type="button" aria-label="닫기">✕</button>
+    <video id="theaterVideo" controls playsinline preload="none" poster="static/trailer/film1_poster.jpg"
+           data-hd="static/trailer/film1_web_1080p.mp4" data-sd="static/trailer/film1_web_720p.mp4"></video>
+  </dialog>
 
   <script>
     (function () {
@@ -141,6 +125,24 @@
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var hero = document.getElementById('heroVideo');
       if (reduce && hero) { hero.removeAttribute('autoplay'); hero.pause(); }
+
+      var theater = document.getElementById('theater');
+      var film = document.getElementById('theaterVideo');
+      function openTheater() {
+        if (!film.getAttribute('src')) film.src = window.innerWidth > 900 ? film.dataset.hd : film.dataset.sd;
+        if (hero) hero.pause();
+        if (theater.showModal) theater.showModal(); else theater.setAttribute('open', '');
+        film.currentTime = 0; var p = film.play(); if (p && p.catch) p.catch(function () {});
+      }
+      function closeTheater() {
+        film.pause();
+        if (theater.close) theater.close(); else theater.removeAttribute('open');
+        if (hero && !reduce) hero.play().catch(function () {});
+      }
+      document.querySelectorAll('[data-trailer]').forEach(function (b) { b.addEventListener('click', openTheater); });
+      theater.querySelector('.close').addEventListener('click', closeTheater);
+      theater.addEventListener('click', function (e) { if (e.target === theater) closeTheater(); });
+      theater.addEventListener('cancel', function (e) { e.preventDefault(); closeTheater(); });
 
       var items = document.querySelectorAll('.reveal');
       if (reduce || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
