@@ -2,67 +2,153 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>비 오는 날의 봄개구리 · SpringFrog in the Rain</title>
-  <meta name="description" content="떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가는 봄개구리. 웹에서 바로 플레이하세요.">
-  <meta property="og:title" content="비 오는 날의 봄개구리 · SpringFrog in the Rain">
-  <meta property="og:description" content="예고편 「새침이의 저녁 식사」와 웹에서 바로 하는 봄개구리.">
+  <meta name="description" content="떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가는 봄개구리. 설치 없이 웹에서 바로 플레이하세요.">
+  <meta name="theme-color" content="#0f1b33">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://springfrog.netlify.app/">
+  <meta property="og:title" content="비 오는 날의 봄개구리 · SpringFrog in the Rain">
+  <meta property="og:description" content="떨어지는 날씨 적을 피해 하늘 끝까지. 웹에서 바로 플레이하세요.">
   <meta property="og:image" content="https://springfrog.netlify.app/static/trailer/film1_poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="static/AppIcon.png">
-  <style>
-    @font-face { font-family: "Maplestory"; src: url("static/trailer/maplestory-bold-subset.woff") format("woff"); font-display: swap; }
-    :root { --navy: #1b2a4a; --ink: #24364f; --green: #6cc04a; --green-dark: #3f8f2a; --pink: #f29bc4; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      background: linear-gradient(180deg, #bcd9ee 0%, #dcecf4 45%, #eef7ec 100%) fixed;
-      min-height: 100vh; word-break: keep-all;
-    }
-    main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; text-align: center; }
-    .logo { width: min(520px, 86vw); height: auto; display: block; margin: 8px auto 4px; }
-    .sub { font-family: "Maplestory", sans-serif; font-size: 20px; color: var(--navy); margin: 0 0 6px; }
-    .pitch { font-size: 17px; margin: 0 0 22px; line-height: 1.6; }
-    .play {
-      display: inline-block; font-family: "Maplestory", sans-serif; font-size: 26px; color: #fff; text-decoration: none;
-      background: var(--green); padding: 16px 44px; border-radius: 999px; border: 4px solid var(--navy);
-      box-shadow: 0 6px 0 var(--navy); text-shadow: 0 2px 0 var(--green-dark);
-      transition: transform .08s, box-shadow .08s;
-    }
-    .play:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--navy); }
-    .play:active { transform: translateY(6px); box-shadow: 0 0 0 var(--navy); }
-    .note { font-size: 14px; margin: 14px 0 34px; opacity: .85; }
-    .film { background: #fff; border: 4px solid var(--navy); border-radius: 20px; padding: 10px; box-shadow: 0 10px 30px rgba(27,42,74,.18); }
-    .film video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 12px; background: #0d1526; }
-    .film h2 { font-family: "Maplestory", sans-serif; font-size: 20px; color: var(--navy); margin: 12px 0 4px; }
-    .film p { margin: 0 0 6px; font-size: 14px; }
-    footer { margin-top: 36px; font-size: 13px; }
-    footer a { color: var(--ink); }
-  </style>
+  <link rel="apple-touch-icon" href="static/AppIcon.png">
+  <link rel="stylesheet" href="static/site/style.css">
 </head>
 <body>
-  <main>
-    <img class="logo" src="static/trailer/titlelogo.png" alt="SpringFrog in the Rain">
-    <p class="sub">비 오는 날의 봄개구리</p>
-    <p class="pitch">떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가요.</p>
-    <a class="play" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
-    <p class="note">설치 없이 PC와 휴대폰 브라우저에서 할 수 있어요. Android·iOS 앱은 준비 중이에요.</p>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span>봄개구리</span></a>
+      <nav class="links" aria-label="페이지 안내">
+        <a href="#trailer">예고편</a>
+        <a href="#game">게임 소개</a>
+        <a href="#screens">게임 화면</a>
+        <a href="#friends">캐릭터</a>
+      </nav>
+      <a class="btn btn-play cta-small" href="https://springfrog-e2d6e.web.app/play">플레이</a>
+    </div>
+  </header>
 
-    <section class="film">
-      <video controls playsinline preload="metadata" poster="static/trailer/film1_poster.jpg">
-        <source src="static/trailer/film1_web_720p.mp4" type="video/mp4">
-      </video>
-      <h2>예고편 「새침이의 저녁 식사」</h2>
-      <p>배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기</p>
+  <main id="top">
+    <section class="hero" aria-label="소개">
+      <div class="rain" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="media">
+          <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="static/site/hero_poster.jpg" aria-hidden="true">
+            <source src="static/site/hero_loop.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="copy">
+          <p class="kicker">비 오는 날의 봄개구리</p>
+          <img class="logo" src="static/trailer/titlelogo.png" alt="SpringFrog in the Rain">
+          <p class="tagline">떨어지는 날씨 적을 피해 발판을 딛고<br>하늘 끝까지 올라가요.</p>
+          <div class="actions">
+            <a class="btn btn-play" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
+            <a class="btn btn-ghost" href="#trailer">▶ 예고편 보기</a>
+          </div>
+          <p class="note">설치 없이 PC와 휴대폰 브라우저에서 · Android·iOS 앱은 준비 중이에요</p>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#trailer" aria-label="아래로"></a>
     </section>
 
-    <footer>
-      <a href="https://springfrog-e2d6e.web.app/privacy">개인정보처리방침</a> ·
-      <a href="https://springfrog-e2d6e.web.app/delete-account">계정 삭제 안내</a>
-    </footer>
+    <section class="trailer" id="trailer">
+      <div class="wrap center">
+        <span class="eyebrow">예고편</span>
+        <h2 class="title">새침이의 저녁 식사</h2>
+        <p class="lead">배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기</p>
+        <div class="player reveal">
+          <video controls playsinline preload="metadata" poster="static/trailer/film1_poster.jpg">
+            <source src="static/trailer/film1_web_720p.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="game">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">게임 소개</span>
+          <h2 class="title">이런 게임이에요</h2>
+          <p class="lead">혼자 하기로 기록을 세워 주간 랭킹에 오르고, 함께하기에서 다른 사람들과 겨뤄요.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="shot"><img src="static/site/f-climb.jpg" alt="절벽 사이를 벽 점프로 오르는 친구들" loading="lazy"></div>
+            <div class="body"><h3>하늘 끝까지 올라가기</h3><p>점프, 벽 붙기, 벽 점프, 급강하로 발판을 딛고 스테이지 끝 포탈까지 올라가요.</p></div>
+          </article>
+          <article class="card reveal">
+            <div class="shot"><img src="static/site/f-enemy.jpg" alt="물방울 적을 피하는 판다" loading="lazy"></div>
+            <div class="body"><h3>날씨 적 피하기</h3><p>물방울, 물폭탄, 눈덩이, 돌, 꽃잎, 무지개 유령. 하늘에서 떨어지고 날아오는 적을 피하세요.</p></div>
+          </article>
+          <article class="card reveal">
+            <div class="shot"><img src="static/site/f-items.jpg" alt="우산을 든 친구들" loading="lazy"></div>
+            <div class="body"><h3>아이템으로 위기 넘기기</h3><p>우산, 무적, 모래시계, 거품 보호막, 날개. 아이템을 먹고 비 오는 하늘을 버텨요.</p></div>
+          </article>
+          <article class="card reveal">
+            <div class="shot"><img src="static/site/f-race.jpg" alt="포탈을 향해 달리는 개구리와 새침이" loading="lazy"></div>
+            <div class="body"><h3>함께하기 경쟁전</h3><p>7~30명이 같은 스테이지를 동시에 올라요. 포탈에 닿아야 다음 판, 결승에서는 1위만 우승해요.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens" id="screens">
+      <div class="wrap center">
+        <span class="eyebrow">게임 화면</span>
+        <h2 class="title">실제 게임은 이런 모습이에요</h2>
+        <p class="lead">예고편과 그림은 3D로 그렸어요. 실제 게임은 이런 2D 화면이에요.</p>
+        <div class="phones">
+          <figure class="phone reveal"><img src="static/site/s-title.jpg" alt="게임 첫 화면" loading="lazy"><figcaption>첫 화면</figcaption></figure>
+          <figure class="phone reveal"><img src="static/site/s-stage.jpg" alt="스테이지 1 플레이 화면" loading="lazy"><figcaption>스테이지 1</figcaption></figure>
+          <figure class="phone reveal"><img src="static/site/s-menu.jpg" alt="혼자 하기와 함께하기를 고르는 화면" loading="lazy"><figcaption>혼자 하기 · 함께하기</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="friends" id="friends">
+      <div class="wrap center">
+        <span class="eyebrow">캐릭터</span>
+        <h2 class="title">캐릭터 13종과 함께</h2>
+        <p class="lead">봄개구리와 친구들 가운데 마음에 드는 캐릭터를 골라 올라가요.</p>
+        <div class="lineup reveal"><img src="static/site/lineup.jpg" alt="봄개구리와 친구 캐릭터들" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2 class="title">오늘도 비가 와요</h2>
+        <p class="lead">우산 챙기고, 봄개구리와 함께 하늘 끝까지 올라가 볼까요?</p>
+        <a class="btn btn-play" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 비 오는 날의 봄개구리</span>
+      <span><a href="https://springfrog-e2d6e.web.app/privacy">개인정보처리방침</a> · <a href="https://springfrog-e2d6e.web.app/delete-account">계정 삭제 안내</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
+      onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hero = document.getElementById('heroVideo');
+      if (reduce && hero) { hero.removeAttribute('autoplay'); hero.pause(); }
+
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
