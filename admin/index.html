@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>봄개구리 관리 기록</title>
+<style>
+  :root {
+    --bg: #0f1f17; --panel: #16291f; --line: #24402f; --text: #eef6ef; --dim: #9db8a6;
+    --green: #6fd38a; --red: #ff7a6b; --amber: #f2c14e; --accent: #8fe3a8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  header .who { color: var(--dim); font-size: 13px; }
+  button.link { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  button.link:hover { color: var(--text); border-color: var(--dim); }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 48px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; text-align: center; max-width: 440px; margin: 60px auto; }
+  .card p { color: var(--dim); }
+  .card button { margin-top: 8px; background: var(--accent); color: #0b1a11; border: 0; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--dim); font-size: 13px; }
+  .stat.fail b { color: var(--red); }
+  .stat.ok b { color: var(--green); }
+  .stat.wait b { color: var(--amber); }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; color: var(--dim); font-size: 13px; }
+  .bar label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .bar input { accent-color: var(--accent); }
+  .bar .spacer { flex: 1; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; background: #132419; }
+  tr:last-child td { border-bottom: 0; }
+  td.when { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--dim); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 8px; margin-right: 6px; }
+  .badge.ok { background: rgba(111,211,138,.15); color: var(--green); }
+  .badge.fail { background: rgba(255,122,107,.18); color: var(--red); }
+  .task small { display: block; color: var(--dim); font-size: 12px; }
+  .targets { color: var(--dim); font-size: 13px; word-break: break-all; }
+  td.mail { white-space: nowrap; font-size: 13px; }
+  .mail.sent { color: var(--dim); }
+  .mail.wait { color: var(--amber); }
+  a { color: var(--accent); }
+  .note { color: var(--dim); font-size: 12px; margin-top: 12px; }
+  .demo { background: var(--amber); color: #2a1f00; text-align: center; font-size: 13px; padding: 4px; font-weight: 700; }
+  @media (max-width: 720px) {
+    header { padding: 12px 16px; flex-wrap: wrap; }
+    main { padding: 14px 12px 40px; }
+    .stats { gap: 8px; }
+    .stat { padding: 10px; }
+    .stat b { font-size: 20px; }
+    table, thead, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid var(--line); padding: 10px 12px; }
+    td { border: 0; padding: 2px 0; }
+    td.when { font-size: 12px; }
+    td[data-k]::before { content: attr(data-k) " "; color: var(--dim); font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>시안 — 예시 기록입니다(실제 기록 아님)</div>
+<header>
+  <h1>봄개구리 관리 기록</h1>
+  <span class="who" id="who"></span>
+  <button class="link" id="logout" hidden>로그아웃</button>
+</header>
+<main id="main"><p style="color:var(--dim)">불러오는 중…</p></main>
+
+<script type="module">
+// 보기 전용 관리자 페이지(A-329). 기록(adminLog)은 에이전트가 쓰고, 이 페이지는 읽기만 한다 — 바꾸는 단추가 없다.
+// 읽기 권한은 Firestore 규칙이 정한다: 관리자 표시(custom claim admin:true)가 있는 계정만. 아래 설정은 원래 공개 값이다.
+const firebaseConfig = {
+  apiKey: 'AIzaSyAUB9JYXLx0bfUuqYjFD-hNmDYSCyxusdk',
+  authDomain: 'springfrog-e2d6e.firebaseapp.com',
+  projectId: 'springfrog-e2d6e',
+  appId: '1:469339850028:web:4cb291f9e62d06b01ed889',
+};
+const COMMIT_URL = 'https://github.com/pjy0121/SpringFrogInTheRain/commit/';
+const LIMIT = 200;
+const TASKS = {
+  'nickname-check': '닉네임·탈퇴 계정 점검', 'nickname-index': '닉네임 색인 고침', 'deleted-ranking-rows': '탈퇴 계정 순위 행 표시',
+  'ad-removal-transfer': '광고 제거권 옮기기', 'refund-reply': '환불 요청 답장', 'refund-recoup': '환불 젬 회수',
+  'ranking-update': '랭킹 수동 집계', 'reward-distribution': '주간 보상 수동 지급', 'season-start': '새 시즌 시작',
+  'chat-reports': '채팅 신고 살펴보기', 'cost-check': '비용 확인', 'payment-retention': '결제 기록 정리',
+  'ranking-weeks-index': '랭킹 주차 색인', 'shop-rotation': '상점 할인 돌림', 'admin-claim': '관리자 표시', 'adminlog-setup': '기록 설정',
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const kst = (d) => d ? d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) : '—';
+const taskLabel = (k) => TASKS[k] || (k && k.startsWith('spec-') ? '게임 데이터 바꿈' : k);
+
+function render(rows) {
+  const weekAgo = Date.now() - 7 * 864e5;
+  const recent = rows.filter((r) => r.at && r.at.getTime() >= weekAgo);
+  const okN = recent.filter((r) => r.ok !== false).length;
+  const failN = recent.filter((r) => r.ok === false).length;
+  const waitN = rows.filter((r) => r.mailed === false).length;
+  const failOnly = $('failOnly') && $('failOnly').checked;
+  const shown = failOnly ? rows.filter((r) => r.ok === false) : rows;
+  $('main').innerHTML = `
+    <div class="stats">
+      <div class="stat ok"><b>${okN}</b><span>최근 7일 성공</span></div>
+      <div class="stat fail"><b>${failN}</b><span>최근 7일 실패</span></div>
+      <div class="stat wait"><b>${waitN}</b><span>아직 메일로 안 보낸 기록</span></div>
+    </div>
+    <div class="bar">
+      <label><input type="checkbox" id="failOnly" ${failOnly ? 'checked' : ''}> 실패만 보기</label>
+      <span class="spacer"></span><span>최근 ${rows.length}건 · 새로 고침하면 다시 읽음</span>
+    </div>
+    <table>
+      <thead><tr><th>언제(한국 시간)</th><th>작업</th><th>결과</th><th>대상</th><th>커밋</th><th>메일</th></tr></thead>
+      <tbody>${shown.map((r) => `<tr>
+        <td class="when">${kst(r.at)}</td>
+        <td class="task"><span class="badge ${r.ok === false ? 'fail' : 'ok'}">${r.ok === false ? '실패' : '성공'}</span>${esc(taskLabel(r.task))}<small>${esc(r.task)} · ${esc(r.script || '')}</small></td>
+        <td data-k="결과">${esc(r.result)}</td>
+        <td class="targets" data-k="대상">${r.targets && r.targets.length ? esc(r.targets.slice(0, 5).join(', ')) + (r.targetCount > 5 ? ` 외 ${r.targetCount - 5}` : '') : '—'}</td>
+        <td data-k="커밋">${r.commit ? `<a href="${COMMIT_URL}${esc(r.commit)}" target="_blank" rel="noopener">${esc(r.commit)}</a>` : '—'}</td>
+        <td class="mail ${r.mailed ? 'sent' : 'wait'}" data-k="메일">${r.mailed ? '보냄' : '대기'}</td>
+      </tr>`).join('') || '<tr><td colspan="6" style="color:var(--dim)">기록이 없습니다.</td></tr>'}</tbody>
+    </table>
+    <p class="note">이 페이지는 보기만 합니다. 관리 작업은 에이전트가 하고(매뉴얼: Ops/관리 작업), 실패는 바로, 나머지는 매일 아침 9시에 Gmail로 모아 보냅니다.</p>`;
+  $('failOnly').onchange = () => render(rows);
+}
+
+function card(title, text, buttonLabel, onClick) {
+  $('main').innerHTML = `<div class="card"><h2>${title}</h2><p>${text}</p>${buttonLabel ? `<button id="cardBtn">${buttonLabel}</button>` : ''}</div>`;
+  if (buttonLabel) $('cardBtn').onclick = onClick;
+}
+
+function demoRows() {
+  const t = (h) => new Date(Date.now() - h * 3600e3);
+  return [
+    { at: t(1), task: 'ad-removal-transfer', ok: true, result: '광고 제거권을 kX9…에서 pQ2…로 옮김', targets: ['kX9aB1cD2eF3', 'pQ2rS3tU4vW5'], targetCount: 2, commit: 'b8cbbe759', script: 'transferAdRemoval.js', mailed: false },
+    { at: t(5), task: 'reward-distribution', ok: false, result: '오류: 2026-49 순위 문서가 없음 — 집계를 먼저 다시 돌려야 함', targets: [], targetCount: 0, commit: 'b8cbbe759', script: 'manual', mailed: true },
+    { at: t(26), task: 'nickname-check', ok: true, result: 'users 781, 색인 772(모두 올바름), 새로 0, 오래된 0, 충돌 0 · 탈퇴 행 0 · 변경권 2장 이상 0', targets: [], targetCount: 0, commit: 'b8cbbe759', script: 'manual', mailed: true },
+    { at: t(50), task: 'refund-reply', ok: true, result: '48시간 뒤 요청, 산 젬을 이미 씀 → 거절 답장 초안을 오너에게', targets: ['mN7oP8qR9sT0'], targetCount: 1, commit: 'b8cbbe759', script: 'manual', mailed: true },
+    { at: t(170), task: 'cost-check', ok: true, result: '11월 Google Cloud 1,240원(Hosting 트래픽), AWS 0.8달러', targets: [], targetCount: 0, commit: '42a344208', script: 'manual', mailed: true },
+  ];
+}
+
+if (new URLSearchParams(location.search).has('demo')) {
+  $('demo').hidden = false;
+  $('who').textContent = 'owner@example.com';
+  $('logout').hidden = false;
+  const view = new URLSearchParams(location.search).get('demo');
+  if (view === 'login') { $('logout').hidden = true; $('who').textContent = ''; card('관리자 로그인', '관리 작업 기록은 관리자 표시가 있는 Google 계정만 볼 수 있습니다.', 'Google로 로그인', () => {}); }
+  else if (view === 'denied') card('볼 수 없는 계정', '이 계정에는 관리자 표시가 없습니다. 오너 계정으로 다시 로그인해 주세요.', '다른 계정으로 로그인', () => {});
+  else render(demoRows());
+} else {
+  const v = '12.6.0';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-app.js`);
+  const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-auth.js`);
+  const { getFirestore, collection, query, orderBy, limit, getDocs } = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore.js`);
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => card('로그인 실패', esc(e.code || e.message), 'Google로 다시 로그인', login));
+  $('logout').onclick = () => signOut(auth);
+  onAuthStateChanged(auth, async (user) => {
+    $('who').textContent = user ? user.email : '';
+    $('logout').hidden = !user;
+    if (!user) return card('관리자 로그인', '관리 작업 기록은 관리자 표시가 있는 Google 계정만 볼 수 있습니다.', 'Google로 로그인', login);
+    const token = await user.getIdTokenResult(true);
+    if (token.claims.admin !== true) return card('볼 수 없는 계정', '이 계정에는 관리자 표시가 없습니다. 오너 계정으로 다시 로그인해 주세요.', '다른 계정으로 로그인', () => signOut(auth).then(login));
+    try {
+      const snap = await getDocs(query(collection(db, 'adminLog'), orderBy('at', 'desc'), limit(LIMIT)));
+      render(snap.docs.map((d) => { const x = d.data(); return { ...x, at: x.at ? x.at.toDate() : null }; }));
+    } catch (e) {
+      card('기록을 읽지 못했습니다', esc(e.code || e.message), '다시 읽기', () => location.reload());
+    }
+  });
+}
+</script>
+</body>
+</html>
