@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>비 오는 날의 봄개구리 · SpringFrog in the Rain</title>
-  <meta name="description" content="떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가는 봄개구리. 설치 없이 웹에서 바로 플레이하세요.">
+  <meta name="description" content="비 오는 날의 봄개구리. Android와 iOS 중 내 기기를 선택하고 앱 출시 소식을 이메일로 받아 보세요.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://springfrog.netlify.app/">
   <meta property="og:title" content="비 오는 날의 봄개구리 · SpringFrog in the Rain">
-  <meta property="og:description" content="떨어지는 날씨 적을 피해 하늘 끝까지. 웹에서 바로 플레이하세요.">
+  <meta property="og:description" content="떨어지는 날씨 적을 피해 하늘 끝까지. Android와 iOS 앱 출시 알림을 신청하세요.">
   <meta property="og:image" content="https://springfrog.netlify.app/static/trailer/film1_poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="static/AppIcon.png">
@@ -26,7 +26,7 @@
       <a href="#screens">게임 화면</a>
       <a href="#friends">캐릭터</a>
     </nav>
-    <a class="btn btn-solid btn-small" href="https://springfrog-e2d6e.web.app/play">플레이</a>
+    <a class="btn btn-solid btn-small" href="#app">앱 사전예약</a>
   </header>
 
   <main id="top">
@@ -41,12 +41,51 @@
           <p class="tagline">떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가요.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
+          <a class="btn btn-solid" href="#app">앱 출시 알림 받기</a>
           <button class="btn btn-line" type="button" data-trailer>▶ 게임 소개 영상</button>
         </div>
       </div>
     </section>
 
+    <section class="block app" id="app" aria-labelledby="appTitle">
+      <div class="wrap app-grid">
+        <div>
+          <img class="app-icon" src="static/AppIcon.png" width="76" height="76" alt="">
+          <p class="kicker">SPRINGFROG MOBILE</p>
+          <h2 id="appTitle">봄개구리 앱 사전예약</h2>
+          <p class="sub" id="appIntro">휴대폰에 봄개구리가 찾아오면<br>이메일로 한 번 알려드릴게요.</p>
+        </div>
+        <div class="signup">
+          <form name="springfrog-launch" method="post" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
+            <label hidden>비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            <fieldset class="platforms">
+              <legend>기기를 선택하세요</legend>
+              <label><input type="radio" name="platform" value="android" required><span>Android<small>Google Play</small></span></label>
+              <label><input type="radio" name="platform" value="ios" required><span>iPhone · iPad<small>App Store</small></span></label>
+            </fieldset>
+            <a class="btn btn-solid store" data-platform="android" data-live="false" href="https://play.google.com/store/apps/details?id=com.zongzong.springfrog" hidden>Google Play에서 받기 ↗</a>
+            <a class="btn btn-solid store" data-platform="ios" data-live="false" href="https://apps.apple.com/app/id6847183668" hidden>App Store에서 받기 ↗</a>
+            <fieldset id="alertFields" disabled>
+              <label for="address">출시 알림을 받을 이메일</label>
+              <input id="address" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@example.com">
+              <p class="fine">선택한 기기의 출시 안내만 보내드려요. 스토어에 미리 주문되거나 자동으로 설치되지는 않아요.</p>
+              <details id="notice">
+                <summary>개인정보 수집·국외 이전 및 취소 안내</summary>
+                <p>봄개구리 개발자 박지용은 이메일, 선택한 기기, 동의 내역과 신청 시각을 출시 알림 1회 발송에만 사용합니다. 발송 직후 또는 신청 후 6개월 중 먼저 도래하는 때에 삭제합니다.</p>
+                <p>신청 시 위 정보와 접속 정보(IP 등)가 HTTPS로 미국 Netlify, Inc. (privacy@netlify.com)에 전송되어 신청 접수·보관 및 스팸 차단에 사용됩니다. 스팸 검사에 Akismet(미국 Automattic, <a href="https://automattic.com/privacy/contact/">문의</a>)을 사용합니다. 신청 정보 보관 기간은 위와 같습니다.</p>
+                <p>동의를 거부하실 수 있으며 이 경우 출시 알림만 받을 수 없습니다. 본인 이메일로 <a href="mailto:springfrogintherain@gmail.com">springfrogintherain@gmail.com</a>에 취소나 삭제를 요청하시면 발송 대상에서 제외하고 삭제합니다.</p>
+              </details>
+              <label class="check"><input type="checkbox" required name="consent" value="yes-v1">만 14세 이상이며 개인정보 수집·이용에 동의합니다.</label>
+              <label class="check"><input type="checkbox" required name="transfer" value="yes-v1">개인정보 국외 이전에 동의합니다.</label>
+              <label class="check"><input type="checkbox" required name="notification" value="yes-v1">앱 출시 안내 이메일 1회 수신에 동의합니다.</label>
+              <button class="btn btn-solid" type="submit">출시 알림 신청하기</button>
+            </fieldset>
+            <p id="formStatus" role="status" hidden></p>
+            <noscript>신청하려면 자바스크립트를 켜 주세요.</noscript>
+          </form>
+        </div>
+      </div>
+    </section>
     <section class="block try" id="try">
       <div class="wrap try-grid">
         <div class="try-copy">
@@ -58,7 +97,7 @@
             <li><b>PC</b>← → 키로 걷고, 스페이스로 점프</li>
             <li><b>벽 점프</b>벽에 붙은 채로 점프</li>
           </ul>
-          <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">전체 게임 웹에서 플레이</a>
+          <a class="btn btn-solid" href="#app">봄개구리 앱 보기</a>
         </div>
         <div class="try-demo">
           <div class="try-options" role="group" aria-label="영상 또는 체험 선택">
@@ -127,8 +166,8 @@
       <div class="closing-copy">
         <h2>오늘도 비가 와요</h2>
         <p class="sub">우산 챙기고, 봄개구리와 함께 하늘 끝까지 올라가 볼까요?</p>
-        <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
-        <p class="note">설치 없이 PC와 휴대폰 브라우저에서 · Android·iOS 앱은 준비 중이에요</p>
+        <a class="btn btn-solid" href="#app">앱 출시 알림 받기</a>
+        <p class="note">Android · iPhone · iPad</p>
       </div>
     </section>
   </main>
@@ -144,6 +183,7 @@
            data-hd="static/trailer/film2-r1-1080.mp4" data-sd="static/trailer/film2-r1-720.mp4"></video>
   </dialog>
 
+  <script src="static/site/launch.js"></script>
   <script>
     (function () {
       var nav = document.getElementById('nav');

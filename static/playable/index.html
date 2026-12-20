@@ -33,7 +33,7 @@ window.PLAYABLE_ASSETS = {"frog":{"src":"data:image/webp;base64,UklGRrYUAABXRUJQ
   var BTN = { x: 306, y: 566, r: 32, hit: 46 };
   var CTA_BTN = { x: 180, y: 385, w: 250, h: 64 };
   var RETRY_BTN = { x: 180, y: 455, w: 130, h: 36 };
-  var URL = 'https://springfrog-e2d6e.web.app/play';
+  var URL = 'https://springfrog.netlify.app/#app';
   var FONT = 'system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif';
 
   var ASSETS = window.PLAYABLE_ASSETS || {};
@@ -56,7 +56,7 @@ window.PLAYABLE_ASSETS = {"frog":{"src":"data:image/webp;base64,UklGRrYUAABXRUJQ
     if (window.ExitApi) window.ExitApi.exit();
     else if (window.mraid) window.mraid.open(URL);
     else if (window.FbPlayableAd) window.FbPlayableAd.onCTAClick();
-    else window.open(URL, '_blank');
+    else window.open(URL, '_top');
   }
 
   var ENEMY = {
@@ -579,7 +579,7 @@ window.PLAYABLE_ASSETS = {"frog":{"src":"data:image/webp;base64,UklGRrYUAABXRUJQ
       gr.addColorStop(0, '#6fe05a'); gr.addColorStop(1, '#2fa22b');
       c.fillStyle = gr; c.fill();
       c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = '#14451a'; c.stroke();
-      txt(c, '웹에서 계속하기', 0, 1, 25, 'center', '#fff', '#14451a', 4);
+      txt(c, '봄개구리 앱 보기', 0, 1, 25, 'center', '#fff', '#14451a', 4);
       c.restore();
       rrect(c, RETRY_BTN.x - RETRY_BTN.w / 2, RETRY_BTN.y - RETRY_BTN.h / 2, RETRY_BTN.w, RETRY_BTN.h, 12);
       c.fillStyle = 'rgba(255,255,255,0.18)'; c.fill();
