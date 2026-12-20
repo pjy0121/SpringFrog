@@ -21,7 +21,7 @@
     <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span>봄개구리</span></a>
     <nav class="links" aria-label="페이지 안내">
       <a href="#try">해 보기</a>
-      <a href="#trailer">예고편</a>
+      <a href="#trailer">소개 영상</a>
       <a href="#game">게임 소개</a>
       <a href="#screens">게임 화면</a>
       <a href="#friends">캐릭터</a>
@@ -42,7 +42,7 @@
         </div>
         <div class="hero-actions">
           <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
-          <button class="btn btn-line" type="button" data-trailer>▶ 예고편 전체 보기</button>
+          <button class="btn btn-line" type="button" data-trailer>▶ 게임 소개 영상</button>
         </div>
       </div>
     </section>
@@ -67,7 +67,7 @@
           </div>
           <div class="try-frame">
             <video id="gameplay" controls playsinline muted preload="none" poster="static/trailer/gameplay-ko.jpg"
-                   aria-label="실제 게임 플레이 30초, 자막 포함 무음" src="static/trailer/gameplay-ko.mp4"></video>
+                   aria-label="랭킹 1스테이지 실제 플레이, 무음" src="static/trailer/gameplay-ko.mp4"></video>
             <iframe id="playable" title="봄개구리 한 판 체험" hidden></iframe>
           </div>
         </div>
@@ -77,9 +77,9 @@
     <section class="block trailer" id="trailer">
       <div class="wrap">
         <p class="kicker">TRAILER</p>
-        <h2>새침이의 저녁 식사</h2>
-        <p class="sub">배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기 · 47초</p>
-        <button class="poster" type="button" data-trailer aria-label="예고편 재생">
+        <h2>비 오는 날의 봄개구리</h2>
+        <p class="sub">30명이 함께 뛰는 경주부터 황금 피버와 13종 캐릭터까지 · 30초</p>
+        <button class="poster" type="button" data-trailer aria-label="게임 소개 영상 재생">
           <img src="static/trailer/film1_poster.jpg" alt="해 뜰 녘 우산 아래 나란히 앉은 봄개구리와 새침이" loading="lazy">
           <span class="play-ring" aria-hidden="true"></span>
         </button>
@@ -104,7 +104,7 @@
       <div class="wrap">
         <p class="kicker">SCREENS</p>
         <h2>실제 게임은 이렇게 생겼어요</h2>
-        <p class="sub">예고편과 그림은 3D로 그렸어요. 실제 게임은 이런 2D 화면이에요.</p>
+        <p class="sub">발판을 딛고 날씨 적을 피하는 모습을 게임 화면으로 만나 보세요.</p>
         <div class="phones">
           <figure class="phone reveal"><img src="static/site/s-title.jpg" alt="게임 첫 화면" loading="lazy"><figcaption>첫 화면</figcaption></figure>
           <figure class="phone reveal"><img src="static/site/s-stage.jpg" alt="스테이지 1 플레이 화면" loading="lazy"><figcaption>스테이지 1</figcaption></figure>
@@ -138,10 +138,10 @@
     <span><a href="https://springfrog-e2d6e.web.app/privacy">개인정보처리방침</a> · <a href="https://springfrog-e2d6e.web.app/delete-account">계정 삭제 안내</a></span>
   </footer>
 
-  <dialog class="theater" id="theater" aria-label="예고편">
+  <dialog class="theater" id="theater" aria-label="게임 소개 영상">
     <button class="close" type="button" aria-label="닫기">✕</button>
     <video id="theaterVideo" controls playsinline preload="none" poster="static/trailer/film1_poster.jpg"
-           data-hd="static/trailer/film1_web_1080p.mp4" data-sd="static/trailer/film1_web_720p.mp4"></video>
+           data-hd="static/trailer/promo-ko-1080.mp4" data-sd="static/trailer/promo-ko-720.mp4"></video>
   </dialog>
 
   <script>
@@ -189,6 +189,7 @@
       var theater = document.getElementById('theater');
       var film = document.getElementById('theaterVideo');
       function openTheater() {
+        gameplay.pause();
         if (!film.getAttribute('src')) film.src = window.innerWidth > 900 ? film.dataset.hd : film.dataset.sd;
         if (hero) hero.pause();
         if (theater.showModal) theater.showModal(); else theater.setAttribute('open', '');
