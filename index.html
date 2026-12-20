@@ -21,7 +21,7 @@
     <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span>봄개구리</span></a>
     <nav class="links" aria-label="페이지 안내">
       <a href="#try">해 보기</a>
-      <a href="#trailer">소개 영상</a>
+      <a href="#trailer">예고편</a>
       <a href="#game">게임 소개</a>
       <a href="#screens">게임 화면</a>
       <a href="#friends">캐릭터</a>
@@ -42,7 +42,7 @@
         </div>
         <div class="hero-actions">
           <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">웹에서 바로 플레이</a>
-          <a class="btn btn-line" href="#trailer">▶ 소개 영상 보기</a>
+          <button class="btn btn-line" type="button" data-trailer>▶ 예고편 전체 보기</button>
         </div>
       </div>
     </section>
@@ -52,7 +52,7 @@
         <div class="try-copy">
           <p class="kicker">TRY IT</p>
           <h2>3초 만에 해 보기</h2>
-          <p class="sub">설치 없이 여기서 30초 한 판. 연잎을 딛고 올라가며 떨어지는 날씨 적을 피해 보세요.</p>
+          <p class="sub">실제 플레이를 영상으로 보고, ‘한 판 체험’을 눌러 30초 동안 직접 뛰어 보세요.</p>
           <ul class="keys">
             <li><b>휴대폰</b>왼쪽 아래를 끌어 걷고, 오른쪽 아래 단추로 점프</li>
             <li><b>PC</b>← → 키로 걷고, 스페이스로 점프</li>
@@ -60,32 +60,29 @@
           </ul>
           <a class="btn btn-solid" href="https://springfrog-e2d6e.web.app/play">전체 게임 웹에서 플레이</a>
         </div>
-        <div class="try-frame">
-          <iframe src="static/playable/index.html" title="봄개구리 한 판 체험" loading="lazy"></iframe>
+        <div class="try-demo">
+          <div class="try-options" role="group" aria-label="영상 또는 체험 선택">
+            <button type="button" aria-pressed="true" aria-controls="gameplay">실제 플레이 영상</button>
+            <button type="button" aria-pressed="false" aria-controls="playable">한 판 체험</button>
+          </div>
+          <div class="try-frame">
+            <video id="gameplay" controls playsinline muted preload="none" poster="static/trailer/gameplay-ko.jpg"
+                   aria-label="실제 게임 플레이 30초, 자막 포함 무음" src="static/trailer/gameplay-ko.mp4"></video>
+            <iframe id="playable" title="봄개구리 한 판 체험" hidden></iframe>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="block trailer" id="trailer">
-      <div class="wrap films">
-        <article>
-          <p class="kicker">GAMEPLAY</p>
-          <h2>실제 플레이</h2>
-          <p class="sub">함께하기와 혼자 하기 · 30초</p>
-          <button class="poster gameplay" type="button" data-trailer="static/trailer/gameplay-ko.mp4" aria-label="실제 게임 플레이 영상 재생, 30초, 자막 포함 무음">
-            <img src="static/trailer/gameplay-ko.jpg" alt="연잎 사이로 뛰어오르는 함께하기 경주" loading="lazy">
-            <span class="play-ring" aria-hidden="true"></span>
-          </button>
-        </article>
-        <article>
-          <p class="kicker">TRAILER</p>
-          <h2>새침이의 저녁 식사</h2>
-          <p class="sub">배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기 · 47초</p>
-          <button class="poster" type="button" data-trailer aria-label="예고편 재생">
-            <img src="static/trailer/film1_poster.jpg" alt="해 뜰 녘 우산 아래 나란히 앉은 봄개구리와 새침이" loading="lazy">
-            <span class="play-ring" aria-hidden="true"></span>
-          </button>
-        </article>
+      <div class="wrap">
+        <p class="kicker">TRAILER</p>
+        <h2>새침이의 저녁 식사</h2>
+        <p class="sub">배고픈 새침이와 우산을 든 봄개구리의 비 오는 밤 이야기 · 47초</p>
+        <button class="poster" type="button" data-trailer aria-label="예고편 재생">
+          <img src="static/trailer/film1_poster.jpg" alt="해 뜰 녘 우산 아래 나란히 앉은 봄개구리와 새침이" loading="lazy">
+          <span class="play-ring" aria-hidden="true"></span>
+        </button>
       </div>
     </section>
 
@@ -157,15 +154,42 @@
       var hero = document.getElementById('heroVideo');
       if (reduce && hero) { hero.removeAttribute('autoplay'); hero.pause(); }
 
+      var gameplay = document.getElementById('gameplay');
+      var playable = document.getElementById('playable');
+      var options = document.querySelectorAll('.try-options button');
+      options.forEach(function (button, index) {
+        button.addEventListener('click', function () {
+          if (button.getAttribute('aria-pressed') === 'true') return;
+          var play = index === 1;
+          gameplay.hidden = play;
+          playable.hidden = !play;
+          options[0].setAttribute('aria-pressed', String(!play));
+          options[1].setAttribute('aria-pressed', String(play));
+          if (play) {
+            gameplay.pause();
+            playable.src = 'static/playable/index.html';
+            playable.focus({ preventScroll: true });
+          } else {
+            playable.removeAttribute('src');
+            gameplay.play().catch(function () {});
+          }
+        });
+      });
+      if ('IntersectionObserver' in window) {
+        var started = false;
+        new IntersectionObserver(function (entries) {
+          if (entries[0].intersectionRatio < 0.3) { gameplay.pause(); return; }
+          if (!started && !reduce && !gameplay.hidden && !(navigator.connection && navigator.connection.saveData)) {
+            started = true;
+            gameplay.play().catch(function () {});
+          }
+        }, { threshold: 0.3 }).observe(document.querySelector('.try-frame'));
+      }
+
       var theater = document.getElementById('theater');
       var film = document.getElementById('theaterVideo');
       function openTheater() {
-        var gameplay = this.dataset.trailer;
-        var source = gameplay || (window.innerWidth > 900 ? film.dataset.hd : film.dataset.sd);
-        theater.classList.toggle('portrait', !!gameplay);
-        theater.setAttribute('aria-label', this.getAttribute('aria-label'));
-        film.poster = this.querySelector('img').src;
-        if (film.getAttribute('src') !== source) film.src = source;
+        if (!film.getAttribute('src')) film.src = window.innerWidth > 900 ? film.dataset.hd : film.dataset.sd;
         if (hero) hero.pause();
         if (theater.showModal) theater.showModal(); else theater.setAttribute('open', '');
         film.currentTime = 0; var p = film.play(); if (p && p.catch) p.catch(function () {});
