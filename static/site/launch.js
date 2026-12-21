@@ -9,6 +9,9 @@
     : /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : '';
   if (device) form.elements.platform.value = device;
+  // SNS 링크의 utm_source(정해 둔 채널 이름만)를 신청서에 같이 남긴다. 쿠키나 외부 서비스는 쓰지 않는다.
+  const channel = new URLSearchParams(location.search).get('utm_source');
+  if (/^(threads|x|youtube|tiktok|instagram|reddit)$/.test(channel || '')) form.elements.channel.value = channel;
 
   function update() {
     const platform = form.elements.platform.value;
