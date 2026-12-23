@@ -53,8 +53,13 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 .app-grid { display: grid; grid-template-columns: 1fr minmax(390px, 520px); gap: 40px; align-items: center; max-width: 1060px; }
 .app-icon { border-radius: 22%; margin-bottom: 22px; }
 .app h2 { font-family: inherit; font-size: clamp(28px, 3.2vw, 46px); font-weight: 800; }
-.stores { display: flex; flex-direction: column; gap: 12px; }
-.stores .btn { width: 100%; }
+.stores { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+/* 두 회사의 공식 배지. 그림을 고치거나 다시 그리지 않는다. Google 그림에는 위아래 빈 여백이 있어 그만큼 잘라 보인다. */
+.badge { display: block; height: 64px; overflow: hidden; border-radius: 10px; }
+.badge img { display: block; width: auto; height: 64px; }
+.badge[data-platform="android"] img { height: 83.3px; margin: -9.65px 0; }
+.badge:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.other-store { padding: 6px 0; font-size: 15px; text-decoration: underline; }
 .stores .fine { margin: 6px 0 0; }
 .fine { font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
 @media (max-width: 800px) {

@@ -2,7 +2,7 @@
 
 ## 모바일 앱 받기
 
-- SNS 공통 주소는 https://springfrog.netlify.app/#app 이다. `index.html`의 `#stores`에 Google Play와 App Store 단추가 있고, `static/site/stores.js`가 방문자의 기기에 맞는 단추를 맨 위에 둔다. PC에서는 둘을 같은 모양으로 보인다.
+- SNS 공통 주소는 https://springfrog.netlify.app/#app 이다. `index.html`의 `#stores`에 App Store와 Google Play 배지가 있고, `static/site/stores.js`가 휴대폰에서는 그 기기의 스토어 배지만 남기고 다른 스토어는 글 링크로 바꾼다. PC에서는 배지 둘을 모두 보인다. 배지는 두 회사가 주는 공식 그림이다([Apple](https://toolbox.marketingtools.apple.com/app-store/), [Google](https://play.google.com/intl/en_us/badges/)). 두 회사의 규칙에 따라 그림을 고치지 않고, 둘을 함께 보일 때는 App Store를 앞에 두며 Google Play를 같거나 크게 둔다.
 - SNS 링크의 `utm_source`(threads·x·youtube·tiktok·instagram·reddit)는 Google Play 링크의 `referrer`로 넘어간다. 채널별 설치 수는 Play Console의 획득 보고서에서 본다. App Store에는 넘기지 않는다.
 
 ## 출시 알림 신청자에게 안내하기
