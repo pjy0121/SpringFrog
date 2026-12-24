@@ -15,4 +15,13 @@
   const channel = new URLSearchParams(location.search).get('utm_source');
   if (/^(threads|x|youtube|tiktok|instagram|reddit)$/.test(channel || ''))
     play.href += '&referrer=' + encodeURIComponent(`utm_source=${channel}&utm_medium=social`);
+  // 제목 글꼴이 늦게 오면 첫 화면이 짧아져 SNS 링크로 온 #app 제목이 메뉴에 가린다. 글꼴이 온 뒤 자리를 다시 맞춘다.
+  if (location.hash === '#app') {
+    let moved = false;
+    for (const type of ['touchstart', 'wheel', 'keydown', 'mousedown'])
+      addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+    document.fonts.load('1em Maplestory').then(() => {
+      if (!moved) document.getElementById('app').scrollIntoView();
+    });
+  }
 })();
