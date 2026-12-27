@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>봄개구리 게임 | 비 오는 날의 봄개구리 · SpringFrog in the Rain</title>
-  <meta name="description" content="봄개구리는 비와 눈덩이를 피해 발판을 딛고 하늘 끝까지 올라가는 게임이에요. 웹에서 30초 한 판을 해 보고, Google Play와 App Store에서 앱을 무료로 받으세요.">
+  <meta name="description" content="봄개구리는 비와 눈덩이를 피해 발판을 딛고 하늘 끝까지 올라가는 게임이에요. 웹에서 40초 경주를 해 보고, Google Play와 App Store에서 앱을 무료로 받으세요.">
   <link rel="canonical" href="https://springfrog.netlify.app/">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
@@ -73,11 +73,11 @@
         <div class="try-copy">
           <p class="kicker">TRY IT</p>
           <h2>3초 만에 해 보기</h2>
-          <p class="sub">실제 플레이를 영상으로 보고, ‘한 판 체험’을 눌러 30초 동안 직접 뛰어 보세요.</p>
+          <p class="sub">실제 플레이를 영상으로 보고, ‘한 판 체험’을 눌러 40초 경주에서 1등을 노려 보세요.</p>
           <ul class="keys">
-            <li><b>휴대폰</b>왼쪽 아래를 끌어 걷고, 오른쪽 아래 단추로 점프</li>
-            <li><b>PC</b>← → 키로 걷고, 스페이스로 점프</li>
-            <li><b>벽 점프</b>벽에 붙은 채로 점프</li>
+            <li><b>이동</b>화면을 좌우로 밀기(PC는 ← → 키), 점프는 저절로</li>
+            <li><b>경주</b>13마리 중 6마리, 6마리 중 3마리만 다음 라운드로</li>
+            <li><b>결승</b>황금 나비를 잡아 날아오르고 1등으로 도착하기</li>
           </ul>
           <a class="btn btn-solid" href="#app">무료로 받기</a>
         </div>
@@ -191,6 +191,7 @@
             gameplay.pause();
             playable.src = 'static/playable/index.html';
             playable.focus({ preventScroll: true });
+            playable.parentNode.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
           } else {
             playable.removeAttribute('src');
             gameplay.play().catch(function () {});

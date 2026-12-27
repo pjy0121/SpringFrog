@@ -74,7 +74,7 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 .play-ring::after { content: ""; position: absolute; left: 39px; top: 31px; border-style: solid; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent #fff; }
 .poster:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
-/* try: the 30-second playable (static/playable/, built in SpringFrogInTheRain marketing/playable) in a phone frame */
+/* try: the 40-second race (static/playable/, built in SpringFrogInTheRain marketing/playable-race) in a phone frame */
 .try { background: var(--bg2); }
 .try-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .keys { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; gap: 12px; color: var(--soft); font-size: clamp(15px, 1.2vw, 17px); }
@@ -84,6 +84,7 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 .try-options button { flex: 1; cursor: pointer; padding: 10px 5px; border: 0; border-radius: 24px; color: var(--soft); background: transparent; font-size: 14px; font-family: inherit; font-weight: 700; }
 .try-options button[aria-pressed="true"] { background: white; color: var(--bg2); }
 .try-options button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.try-frame { scroll-margin: 84px 0 24px; }
 .try-frame > :not([hidden]) { display: block; width: 100%; height: 100%; border: 0; }
 .try-frame > [hidden] { display: none; }
 .game { background: var(--bg2); }
