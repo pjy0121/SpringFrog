@@ -11,10 +11,12 @@
     other.className = 'other-store';
     other.textContent = other.dataset.text;
   }
-  // SNS 링크의 utm_source(정해 둔 채널 이름만)를 Google Play에 넘겨 채널별 설치 수를 센다. 쿠키나 외부 서비스는 쓰지 않는다.
-  const channel = new URLSearchParams(location.search).get('utm_source');
-  if (/^(threads|x|youtube|tiktok|instagram|reddit)$/.test(channel || ''))
-    play.href += '&referrer=' + encodeURIComponent(`utm_source=${channel}&utm_medium=social`);
+  // 홍보 링크에 붙은 채널(utm_source), 종류(utm_medium), 글 이름(utm_campaign)을 Google Play에 넘겨 어느 글에서 온 설치인지 센다. 쿠키나 외부 서비스는 쓰지 않는다.
+  const query = new URLSearchParams(location.search);
+  const tag = (name, other) => /^[a-z0-9_-]{1,40}$/.test(query.get(name) || '') ? query.get(name) : other;
+  const channel = tag('utm_source', ''), post = tag('utm_campaign', '');
+  if (channel)
+    play.href += '&referrer=' + encodeURIComponent(`utm_source=${channel}&utm_medium=${tag('utm_medium', 'social')}${post && `&utm_campaign=${post}`}`);
   // 제목 글꼴이 늦게 오면 첫 화면이 짧아져 SNS 링크로 온 #app 제목이 메뉴에 가린다. 글꼴이 온 뒤 자리를 다시 맞춘다.
   if (location.hash === '#app') {
     let moved = false;
