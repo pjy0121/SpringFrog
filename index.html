@@ -21,35 +21,44 @@
   </script>
   <link rel="icon" href="static/AppIcon.png">
   <link rel="apple-touch-icon" href="static/AppIcon.png">
+  <script>
+    // 보는 사람의 언어: 브라우저의 언어 목록에서 먼저 나오는 한국어나 일본어, 둘 다 없으면 영어. ?lang=ko, ?lang=en, ?lang=ja로 고를 수 있다. 검색 로봇은 늘 한국어로 본다.
+    (function () {
+      var picked = /[?&]lang=(ko|en|ja)\b/.exec(location.search), langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ko'];
+      var known = langs.map(function (l) { return l.slice(0, 2).toLowerCase(); }).filter(function (l) { return l === 'ko' || l === 'ja'; })[0];
+      var lang = picked ? picked[1] : /bot|crawl|spider|Yeti|Daum/i.test(navigator.userAgent) ? 'ko' : known || 'en';
+      if (lang !== 'ko') { document.documentElement.lang = lang; document.title = lang === 'ja' ? '雨の日の春カエル | ジャンプで空の果てへ' : 'SpringFrog in the Rain | Jump, dodge, climb'; }
+    })();
+  </script>
   <link rel="stylesheet" href="static/site/style.css">
 </head>
 <body>
   <header class="nav" id="nav">
-    <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span>봄개구리</span></a>
-    <nav class="links" aria-label="페이지 안내">
-      <a href="#try">해 보기</a>
-      <a href="#trailer">소개 영상</a>
-      <a href="#game">게임 소개</a>
-      <a href="#screens">게임 화면</a>
-      <a href="#friends">캐릭터</a>
+    <a class="brand" href="#top"><img src="static/AppIcon.png" alt=""><span lang="ko">봄개구리</span><span lang="en">SpringFrog</span><span lang="ja">春カエル</span></a>
+    <nav class="links" aria-label="페이지 안내" data-en-label="On this page" data-ja-label="ページ案内">
+      <a href="#try"><span lang="ko">해 보기</span><span lang="en">Try it</span><span lang="ja">体験する</span></a>
+      <a href="#trailer"><span lang="ko">소개 영상</span><span lang="en">Trailer</span><span lang="ja">紹介動画</span></a>
+      <a href="#game"><span lang="ko">게임 소개</span><span lang="en">The game</span><span lang="ja">ゲーム紹介</span></a>
+      <a href="#screens"><span lang="ko">게임 화면</span><span lang="en">Screens</span><span lang="ja">ゲーム画面</span></a>
+      <a href="#friends"><span lang="ko">캐릭터</span><span lang="en">Characters</span><span lang="ja">キャラクター</span></a>
     </nav>
-    <a class="btn btn-solid btn-small" href="#app">앱 받기</a>
+    <a class="btn btn-solid btn-small" href="#app"><span lang="ko">앱 받기</span><span lang="en">Get the app</span><span lang="ja">アプリを入手</span></a>
   </header>
 
   <main id="top">
-    <section class="hero" aria-label="소개">
+    <section class="hero" aria-label="소개" data-en-label="Introduction" data-ja-label="紹介">
       <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="static/site/hero_dawn.jpg" aria-hidden="true">
         <source src="static/site/hero_dawn.mp4" type="video/mp4">
       </video>
       <div class="hero-copy">
         <div class="hero-text">
-          <p class="kicker">SPRINGFROG IN THE RAIN</p>
-          <h1>비 오는 날의 봄개구리</h1>
-          <p class="tagline">떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가요.</p>
+          <p class="kicker"><span lang="ko">SPRINGFROG IN THE RAIN</span><span lang="en">JUMP · DODGE · CLIMB</span><span lang="ja">SPRINGFROG IN THE RAIN</span></p>
+          <h1><span lang="ko">비 오는 날의 봄개구리</span><span lang="en">SpringFrog in the Rain</span><span lang="ja">雨の日の春カエル</span></h1>
+          <p class="tagline"><span lang="ko">떨어지는 날씨 적을 피해 발판을 딛고 하늘 끝까지 올라가요.</span><span lang="en">Dodge the falling weather, hop up the lily pads and climb all the way to the clouds.</span><span lang="ja">降ってくる天気の敵をよけ、足場を踏んで、空の果てまで登ろう。</span></p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="#app">무료로 받기</a>
-          <button class="btn btn-line" type="button" data-trailer>▶ 게임 소개 영상</button>
+          <a class="btn btn-solid" href="#app"><span lang="ko">무료로 받기</span><span lang="en">Get it free</span><span lang="ja">無料でダウンロード</span></a>
+          <button class="btn btn-line" type="button" data-trailer><span lang="ko">▶ 게임 소개 영상</span><span lang="en">▶ Watch the trailer</span><span lang="ja">▶ 紹介動画を見る</span></button>
         </div>
       </div>
     </section>
@@ -59,12 +68,12 @@
         <div>
           <img class="app-icon" src="static/AppIcon.png" width="76" height="76" alt="">
           <p class="kicker">SPRINGFROG MOBILE</p>
-          <h2 id="appTitle">봄개구리 앱 받기</h2>
-          <p class="sub">쓰는 기기의 스토어에서 무료로 설치하세요.</p>
+          <h2 id="appTitle"><span lang="ko">봄개구리 앱 받기</span><span lang="en">Get SpringFrog</span><span lang="ja">春カエルのアプリを入手</span></h2>
+          <p class="sub"><span lang="ko">쓰는 기기의 스토어에서 무료로 설치하세요.</span><span lang="en">Free on your phone's app store.</span><span lang="ja">お使いの端末のストアから、無料でインストールできます。</span></p>
         </div>
         <div class="stores" id="stores">
-          <a class="badge" data-platform="ios" data-text="iPhone·iPad는 App Store에서 받기" href="https://apps.apple.com/app/id6847183668"><img src="static/site/badge-app-store.svg" width="208" height="64" alt="App Store에서 다운로드하기"></a>
-          <a class="badge" data-platform="android" data-text="Android는 Google Play에서 받기" href="https://play.google.com/store/apps/details?id=com.zongzong.springfrog"><img src="static/site/badge-google-play.png" width="215" height="83" alt="Google Play에서 다운로드하기"></a>
+          <a class="badge" data-platform="ios" data-text="iPhone·iPad는 App Store에서 받기" data-en="Download on the App Store" data-ja="App Storeからダウンロード" data-en-text="On iPhone or iPad? Get it on the App Store" data-ja-text="iPhone・iPadはApp Storeから入手" href="https://apps.apple.com/app/id6847183668"><img src="static/site/badge-app-store.svg" width="208" height="64" alt="App Store에서 다운로드하기"></a>
+          <a class="badge" data-platform="android" data-text="Android는 Google Play에서 받기" data-en="Get it on Google Play" data-ja="Google Playで手に入れよう" data-en-text="On Android? Get it on Google Play" data-ja-text="AndroidはGoogle Playから入手" href="https://play.google.com/store/apps/details?id=com.zongzong.springfrog"><img src="static/site/badge-google-play.png" width="215" height="83" alt="Google Play에서 다운로드하기"></a>
         </div>
       </div>
     </section>
@@ -72,24 +81,25 @@
       <div class="wrap try-grid">
         <div class="try-copy">
           <p class="kicker">TRY IT</p>
-          <h2>3초 만에 해 보기</h2>
-          <p class="sub">실제 플레이를 영상으로 보고, ‘한 판 체험’을 눌러 40초 경주에서 1등을 노려 보세요.</p>
+          <h2><span lang="ko">3초 만에 해 보기</span><span lang="en">Try it in 3 seconds</span><span lang="ja">3秒で体験</span></h2>
+          <p class="sub"><span lang="ko">실제 플레이를 영상으로 보고, ‘한 판 체험’을 눌러 40초 경주에서 1등을 노려 보세요.</span><span lang="en">Watch real gameplay, or tap “Play a round” and go for first place in a 40-second race.</span><span lang="ja">実際のプレイを動画で見るか、「1回遊んでみる」を押して、40秒のレースで1位を目指そう。</span></p>
           <ul class="keys">
-            <li><b>이동</b>화면을 좌우로 밀기(PC는 ← → 키), 점프는 저절로</li>
-            <li><b>경주</b>13마리 중 6마리, 6마리 중 3마리만 다음 라운드로</li>
-            <li><b>결승</b>황금 나비를 잡아 날아오르고 1등으로 도착하기</li>
+            <li><b><span lang="ko">이동</span><span lang="en">Move</span><span lang="ja">移動</span></b><span lang="ko">화면을 좌우로 밀기(PC는 ← → 키), 점프는 저절로</span><span lang="en">Swipe left or right (← → keys on a PC). Jumping is automatic.</span><span lang="ja">画面を左右にスワイプ（PCは← →キー）。ジャンプは自動です。</span></li>
+            <li><b><span lang="ko">경주</span><span lang="en">Race</span><span lang="ja">レース</span></b><span lang="ko">13마리 중 6마리, 6마리 중 3마리만 다음 라운드로</span><span lang="en">13 start, 6 move on, then only 3</span><span lang="ja">13匹のうち6匹、6匹のうち3匹だけが次のラウンドへ</span></li>
+            <li><b><span lang="ko">결승</span><span lang="en">Final</span><span lang="ja">決勝</span></b><span lang="ko">황금 나비를 잡아 날아오르고 1등으로 도착하기</span><span lang="en">Catch the golden butterfly to soar, and finish first</span><span lang="ja">金のチョウをつかまえて舞い上がり、1位でゴール</span></li>
           </ul>
-          <a class="btn btn-solid" href="#app">무료로 받기</a>
+          <a class="btn btn-solid" href="#app"><span lang="ko">무료로 받기</span><span lang="en">Get it free</span><span lang="ja">無料でダウンロード</span></a>
         </div>
         <div class="try-demo">
-          <div class="try-options" role="group" aria-label="영상 또는 체험 선택">
-            <button type="button" aria-pressed="true" aria-controls="gameplay">실제 플레이 영상</button>
-            <button type="button" aria-pressed="false" aria-controls="playable">한 판 체험</button>
+          <div class="try-options" role="group" aria-label="영상 또는 체험 선택" data-en-label="Video or trial" data-ja-label="動画または体験を選ぶ">
+            <button type="button" aria-pressed="true" aria-controls="gameplay"><span lang="ko">실제 플레이 영상</span><span lang="en">Gameplay video</span><span lang="ja">プレイ動画</span></button>
+            <button type="button" aria-pressed="false" aria-controls="playable"><span lang="ko">한 판 체험</span><span lang="en">Play a round</span><span lang="ja">1回遊んでみる</span></button>
           </div>
           <div class="try-frame">
-            <video id="gameplay" controls playsinline muted preload="none" poster="static/trailer/gameplay-ko.jpg"
-                   aria-label="랭킹 1스테이지 실제 플레이, 무음" src="static/trailer/gameplay-ko.mp4"></video>
-            <iframe id="playable" title="봄개구리 한 판 체험" hidden></iframe>
+            <video id="gameplay" controls playsinline muted loop preload="none" poster="static/trailer/play-ko.jpg" data-en-poster="static/trailer/play-en.jpg" data-ja-poster="static/trailer/play-ja.jpg"
+                   aria-label="경주, 황금 피버, 캐릭터, 태양이 나오는 실제 플레이, 무음" data-en-label="Real gameplay: race, Golden Fever, characters and Sun, no sound" data-ja-label="レース、ゴールデンフィーバー、キャラクター、太陽が出る実際のプレイ。音声なし"
+                   src="static/trailer/play-ko.mp4" data-en-src="static/trailer/play-en.mp4" data-ja-src="static/trailer/play-ja.mp4"></video>
+            <iframe id="playable" title="봄개구리 한 판 체험" data-en-title="SpringFrog trial round" data-ja-title="春カエルの体験プレイ" hidden></iframe>
           </div>
         </div>
       </div>
@@ -98,10 +108,10 @@
     <section class="block trailer" id="trailer">
       <div class="wrap">
         <p class="kicker">TRAILER</p>
-        <h2>구름 위의 봄</h2>
-        <p class="sub">빗방울 하나에 잠에서 깬 봄개구리와 친구들의 모험 · 55초</p>
-        <button class="poster" type="button" data-trailer aria-label="게임 소개 영상 재생">
-          <img src="static/trailer/film1_poster.jpg" alt="해 뜰 녘 우산 아래 나란히 앉은 봄개구리와 새침이" loading="lazy">
+        <h2><span lang="ko">구름 위의 봄</span><span lang="en">Spring above the clouds</span><span lang="ja">雲の上の春</span></h2>
+        <p class="sub"><span lang="ko">빗방울 하나에 잠에서 깬 봄개구리와 친구들의 모험 · 55초</span><span lang="en">One raindrop wakes SpringFrog, and the climb begins · 55 sec</span><span lang="ja">ひと粒の雨で目を覚ました春カエルと仲間たちの冒険・55秒</span></p>
+        <button class="poster" type="button" data-trailer aria-label="게임 소개 영상 재생" data-en-label="Play the trailer" data-ja-label="紹介動画を再生">
+          <img src="static/trailer/film1_poster.jpg" alt="해 뜰 녘 우산 아래 나란히 앉은 봄개구리와 새침이" data-en-alt="SpringFrog and Sassy sitting under an umbrella at dawn" data-ja-alt="夜明けに傘の下で並んで座る春カエルとツンツン" loading="lazy">
           <span class="play-ring" aria-hidden="true"></span>
         </button>
       </div>
@@ -110,13 +120,13 @@
     <section class="block game" id="game">
       <div class="wrap">
         <p class="kicker">GAME</p>
-        <h2>이런 게임이에요</h2>
-        <p class="sub">혼자 하기로 기록을 세워 주간 랭킹에 오르고, 함께하기에서 다른 사람들과 겨뤄요.</p>
+        <h2><span lang="ko">이런 게임이에요</span><span lang="en">How it plays</span><span lang="ja">こんなゲームです</span></h2>
+        <p class="sub"><span lang="ko">50개 스테이지를 오르며 만화로 이어지는 이야기를 따라가고, 함께하기에서 최대 30마리와 경주해요.</span><span lang="en">Climb 50 stages through a story told in comic scenes, or join races of up to 30 animals in Together mode.</span><span lang="ja">マンガで進む物語を追いながら50ステージを登り、「みんなで」では最大30匹とレースします。</span></p>
         <div class="tiles">
-          <article class="tile reveal"><img src="static/site/f-climb.jpg" alt="" loading="lazy"><div class="cap"><h3>하늘 끝까지 올라가기</h3><p>점프, 벽 붙기, 벽 점프, 급강하로 발판을 딛고 스테이지 끝 포탈까지.</p></div></article>
-          <article class="tile reveal"><img src="static/site/f-enemy.jpg" alt="" loading="lazy"><div class="cap"><h3>날씨 적 피하기</h3><p>물방울, 물폭탄, 눈덩이, 돌, 꽃잎, 무지개 유령이 하늘에서 떨어지고 날아와요.</p></div></article>
-          <article class="tile reveal"><img src="static/site/f-items.jpg" alt="" loading="lazy"><div class="cap"><h3>아이템으로 위기 넘기기</h3><p>우산, 무적, 모래시계, 거품 보호막, 날개로 비 오는 하늘을 버텨요.</p></div></article>
-          <article class="tile reveal"><img src="static/site/f-race.jpg" alt="" loading="lazy"><div class="cap"><h3>함께하기 경쟁전</h3><p>7~30명이 같은 스테이지를 동시에 올라요. 결승에서는 1위만 우승.</p></div></article>
+          <article class="tile reveal"><img src="static/site/f-climb.jpg" alt="" loading="lazy"><div class="cap"><h3><span lang="ko">하늘 끝까지 올라가기</span><span lang="en">Climb to the top of the sky</span><span lang="ja">空の果てまで登る</span></h3><p><span lang="ko">점프, 벽 붙기, 벽 점프, 급강하로 발판을 딛고 스테이지 끝 포탈까지.</span><span lang="en">Jump, cling to walls, wall-jump and dive your way to the portal.</span><span lang="ja">ジャンプ、壁つかまり、壁ジャンプ、急降下。足場を踏んで、ステージの終わりのポータルへ。</span></p></div></article>
+          <article class="tile reveal"><img src="static/site/f-enemy.jpg" alt="" loading="lazy"><div class="cap"><h3><span lang="ko">날씨 적 피하기</span><span lang="en">Dodge the weather</span><span lang="ja">天気の敵をよける</span></h3><p><span lang="ko">물방울, 물폭탄, 눈덩이, 돌, 꽃잎, 무지개 유령이 하늘에서 떨어지고 날아와요.</span><span lang="en">Raindrops, water bombs, snowballs, rocks, petals and rainbow ghosts come falling and flying.</span><span lang="ja">水滴、水爆弾、雪玉、石、花びら、虹のおばけが、空から降ったり飛んできたりします。</span></p></div></article>
+          <article class="tile reveal"><img src="static/site/f-items.jpg" alt="" loading="lazy"><div class="cap"><h3><span lang="ko">아이템으로 위기 넘기기</span><span lang="en">Items save the day</span><span lang="ja">アイテムでピンチを乗り切る</span></h3><p><span lang="ko">우산, 무적, 모래시계, 거품 보호막, 날개로 비 오는 하늘을 버텨요.</span><span lang="en">Umbrella, Invincible, Hourglass, Bubble and Wings get you through the rain.</span><span lang="ja">傘、無敵、砂時計、バブル、翼で、雨の空を乗り切ろう。</span></p></div></article>
+          <article class="tile reveal"><img src="static/site/f-race.jpg" alt="" loading="lazy"><div class="cap"><h3><span lang="ko">함께하기 경쟁전</span><span lang="en">Race together</span><span lang="ja">みんなでレース</span></h3><p><span lang="ko">7~30명이 같은 스테이지를 동시에 올라요. 결승에서는 1위만 우승.</span><span lang="en">7 to 30 racers climb the same stage at once. In the final, only first place wins.</span><span lang="ja">7〜30人が同じステージを同時に登ります。決勝で優勝するのは1位だけ。</span></p></div></article>
         </div>
       </div>
     </section>
@@ -124,47 +134,56 @@
     <section class="block screens" id="screens">
       <div class="wrap">
         <p class="kicker">SCREENS</p>
-        <h2>실제 게임은 이렇게 생겼어요</h2>
-        <p class="sub">소개 영상과 그림은 3D로 그렸어요. 실제 게임은 이런 2D 화면이에요.</p>
+        <h2><span lang="ko">실제 게임은 이렇게 생겼어요</span><span lang="en">This is the game you play</span><span lang="ja">実際のゲーム画面</span></h2>
+        <p class="sub"><span lang="ko">소개 영상과 그림은 3D로 그렸어요. 실제 게임은 이런 2D 화면이에요.</span><span lang="en">The trailer and pictures are in 3D. The game itself is 2D, like this.</span><span lang="ja">紹介動画とイラストは3Dですが、実際のゲームはこのような2D画面です。</span></p>
         <div class="phones">
-          <figure class="phone reveal"><img src="static/site/s-title.jpg" alt="게임 첫 화면" loading="lazy"><figcaption>첫 화면</figcaption></figure>
-          <figure class="phone reveal"><img src="static/site/s-stage.jpg" alt="스테이지 1 플레이 화면" loading="lazy"><figcaption>스테이지 1</figcaption></figure>
-          <figure class="phone reveal"><img src="static/site/s-menu.jpg" alt="혼자 하기와 함께하기를 고르는 화면" loading="lazy"><figcaption>혼자 하기 · 함께하기</figcaption></figure>
+          <figure class="phone reveal"><img src="static/site/s-climb.jpg" data-en-src="static/site/s-climb-en.jpg" data-ja-src="static/site/s-climb-ja.jpg" alt="빗방울과 눈덩이 사이로 연잎을 밟고 포탈까지 오르는 화면" data-en-alt="Climbing lily pads to the portal between raindrops and a snowball" data-ja-alt="雨粒と雪玉の間を、足場を踏んでポータルまで登る画面" loading="lazy"><figcaption><span lang="ko">빗방울 피해 오르기</span><span lang="en">Climb between raindrops</span><span lang="ja">雨粒をよけて登る</span></figcaption></figure>
+          <figure class="phone reveal"><img src="static/site/s-race.jpg" data-en-src="static/site/s-race-en.jpg" data-ja-src="static/site/s-race-ja.jpg" alt="여러 동물이 한꺼번에 연잎을 오르는 경주 화면" data-en-alt="Many animals racing up the lily pads at once" data-ja-alt="たくさんの動物が一斉に足場を登るレース画面" loading="lazy"><figcaption><span lang="ko">최대 30마리 경주</span><span lang="en">Races of up to 30</span><span lang="ja">最大30匹のレース</span></figcaption></figure>
+          <figure class="phone reveal"><img src="static/site/s-fever.jpg" data-en-src="static/site/s-fever-en.jpg" data-ja-src="static/site/s-fever-ja.jpg" alt="황금빛으로 날아오르며 적을 쳐내는 피버 화면" data-en-alt="Flying up in golden light and knocking enemies away" data-ja-alt="金色に輝いて舞い上がり、敵をはじき飛ばすフィーバー画面" loading="lazy"><figcaption><span lang="ko">황금 피버</span><span lang="en">Golden Fever</span><span lang="ja">ゴールデンフィーバー</span></figcaption></figure>
+          <figure class="phone reveal"><img src="static/site/s-item.jpg" data-en-src="static/site/s-item-en.jpg" data-ja-src="static/site/s-item-ja.jpg" alt="태양을 먹어 밤 숲의 적을 한 번에 없애는 화면" data-en-alt="A Sun clearing every enemy in a night forest" data-ja-alt="太陽を取って夜の森の敵を一度に消す画面" loading="lazy"><figcaption><span lang="ko">태양으로 적 없애기</span><span lang="en">A Sun clears them all</span><span lang="ja">太陽で敵を一掃</span></figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="friends" id="friends">
-      <img class="friends-bg" src="static/site/lineup-wide.jpg" alt="우산 아래 모인 봄개구리와 친구 캐릭터들" loading="lazy">
+      <img class="friends-bg" src="static/site/lineup-wide.jpg" alt="우산 아래 모인 봄개구리와 친구 캐릭터들" data-en-alt="SpringFrog and friends under their umbrellas" data-ja-alt="傘の下に集まった春カエルと仲間たち" loading="lazy">
       <div class="friends-copy">
         <p class="kicker">CHARACTERS</p>
-        <h2>캐릭터 13종</h2>
-        <p class="sub">봄개구리와 친구들 가운데 마음에 드는 캐릭터를 골라 올라가요.</p>
+        <h2><span lang="ko">캐릭터 13종</span><span lang="en">13 characters</span><span lang="ja">キャラクター13種</span></h2>
+        <p class="sub"><span lang="ko">봄개구리와 친구들 가운데 마음에 드는 캐릭터를 골라 올라가요.</span><span lang="en">SpringFrog or a friend: pick your favorite and start climbing.</span><span lang="ja">春カエルと仲間たちの中から、お気に入りのキャラクターを選んで登ろう。</span></p>
       </div>
     </section>
 
     <section class="closing">
       <img class="closing-bg" src="static/site/closing.jpg" alt="" loading="lazy">
       <div class="closing-copy">
-        <h2>오늘도 비가 와요</h2>
-        <p class="sub">우산 챙기고, 봄개구리와 함께 하늘 끝까지 올라가 볼까요?</p>
-        <a class="btn btn-solid" href="#app">무료로 받기</a>
+        <h2><span lang="ko">오늘도 비가 와요</span><span lang="en">It's raining again</span><span lang="ja">今日も雨です</span></h2>
+        <p class="sub"><span lang="ko">우산 챙기고, 봄개구리와 함께 하늘 끝까지 올라가 볼까요?</span><span lang="en">Got your umbrella? Then up we go, all the way to the clouds.</span><span lang="ja">傘を持って、春カエルと一緒に空の果てまで登ってみませんか？</span></p>
+        <a class="btn btn-solid" href="#app"><span lang="ko">무료로 받기</span><span lang="en">Get it free</span><span lang="ja">無料でダウンロード</span></a>
         <p class="note">Android · iPhone · iPad</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>© 비 오는 날의 봄개구리</span>
-    <span><a href="https://springfrog-e2d6e.web.app/privacy">개인정보처리방침</a> · <a href="https://springfrog-e2d6e.web.app/delete-account">계정 삭제 안내</a></span>
+    <span>© <span lang="ko">비 오는 날의 봄개구리</span><span lang="en">SpringFrog in the Rain</span><span lang="ja">雨の日の春カエル</span></span>
+    <span><a href="https://springfrog-e2d6e.web.app/privacy"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span><span lang="ja">プライバシーポリシー</span></a> · <a href="https://springfrog-e2d6e.web.app/delete-account"><span lang="ko">계정 삭제 안내</span><span lang="en">Delete your account</span><span lang="ja">アカウントの削除について</span></a> · <a data-to="ko" href="?lang=ko">한국어</a> <a data-to="en" href="?lang=en">English</a> <a data-to="ja" href="?lang=ja">日本語</a></span>
   </footer>
 
-  <dialog class="theater" id="theater" aria-label="게임 소개 영상">
-    <button class="close" type="button" aria-label="닫기">✕</button>
+  <dialog class="theater" id="theater" aria-label="게임 소개 영상" data-en-label="Trailer" data-ja-label="紹介動画">
+    <button class="close" type="button" aria-label="닫기" data-en-label="Close" data-ja-label="閉じる">✕</button>
     <video id="theaterVideo" controls playsinline preload="none" poster="static/trailer/film1_poster.jpg"
            data-hd="static/trailer/film2-r1-1080.mp4" data-sd="static/trailer/film2-r1-720.mp4"></video>
   </dialog>
 
+  <script>
+    // 한국어가 아닐 때 글 밖의 것(그림, 영상, 읽어 주는 말)을 그 언어의 것으로 바꾼다. 화면 아래 그림은 아직 받기 전이라 두 번 받지 않는다.
+    if (document.documentElement.lang !== 'ko')
+      ['src', 'poster', 'alt', 'aria-label', 'title'].forEach(function (name) {
+        var key = 'data-' + document.documentElement.lang + '-' + name.replace('aria-', '');
+        document.querySelectorAll('[' + key + ']').forEach(function (el) { el.setAttribute(name, el.getAttribute(key)); });
+      });
+  </script>
   <script src="static/site/stores.js"></script>
   <script>
     (function () {

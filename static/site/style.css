@@ -9,6 +9,13 @@ body {
 }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
+/* 세 언어의 글이 함께 들어 있고, html의 lang과 다른 것을 감춘다 */
+html[lang="ko"] [lang]:not([lang="ko"]), html[lang="en"] [lang]:not([lang="en"]), html[lang="ja"] [lang]:not([lang="ja"]) { display: none; }
+html[lang="ko"] [data-to="ko"], html[lang="en"] [data-to="en"], html[lang="ja"] [data-to="ja"] { display: none; }
+/* 일본어는 띄어쓰기가 없어 말마디(지원하지 않는 브라우저는 글자) 사이에서 줄을 바꾼다. 제목 글꼴에 없는 글자는 기기의 굵은 글꼴로 나온다 */
+html[lang="ja"] body { word-break: normal; word-break: auto-phrase; line-break: strict; text-wrap: pretty; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif; }
+html[lang="ja"] .btn { font-family: inherit; }
+html[lang="ja"] :is(h1, h2, h3, .brand) { font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif; font-weight: 800; text-wrap: balance; }
 h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0; letter-spacing: -.01em; }
 .kicker { margin: 0 0 12px; font-size: 12px; font-weight: 800; letter-spacing: .32em; color: var(--soft); }
 .sub { margin: 10px 0 0; font-size: clamp(15px, 1.3vw, 18px); color: var(--soft); }
@@ -59,6 +66,7 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 .badge img { display: block; width: auto; height: 64px; }
 .badge[data-platform="android"] img { height: 83.3px; margin: -9.65px 0; }
 .badge:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.store-text { min-width: 240px; text-align: center; }
 .other-store { padding: 6px 0; font-size: 15px; text-decoration: underline; }
 @media (max-width: 800px) {
   .app-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -78,7 +86,8 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 .try { background: var(--bg2); }
 .try-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .keys { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; gap: 12px; color: var(--soft); font-size: clamp(15px, 1.2vw, 17px); }
-.keys b { display: inline-block; min-width: 5em; margin-right: 10px; color: var(--text); }
+.keys li { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.keys b { color: var(--text); }
 .try-frame { width: max(260px, min(380px, calc((100svh - 140px) * 9 / 16))); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #000; box-shadow: 0 0 0 8px #1b1d24, 0 30px 80px rgba(0,0,0,.6); }
 .try-options { display: flex; padding: 4px; border-radius: 30px; background: #22252d; margin-bottom: 24px; }
 .try-options button { flex: 1; cursor: pointer; padding: 10px 5px; border: 0; border-radius: 24px; color: var(--soft); background: transparent; font-size: 14px; font-family: inherit; font-weight: 700; }
@@ -98,8 +107,8 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 
 .screens { background: var(--bg); }
 .phones { margin-top: 44px; display: flex; justify-content: center; gap: clamp(16px, 3vw, 40px); }
-.phone { margin: 0; width: clamp(180px, 22vw, 260px); text-align: center; }
-.phone img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 30px; border: 6px solid #22252d; background: #22252d; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+.phone { margin: 0; width: clamp(170px, 19vw, 260px); text-align: center; }
+.phone img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 30px; border: 6px solid #22252d; background: #22252d; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
 .phone figcaption { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--soft); }
 
 .friends, .closing { position: relative; overflow: hidden; background: #000; }
