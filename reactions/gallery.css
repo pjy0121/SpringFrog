@@ -36,6 +36,10 @@ h1 { font-size:clamp(29px,3.2vw,42px); font-weight:850; letter-spacing:-.058em; 
 #motion { gap:6px; padding:9px 2px }
 #motion svg { width:15px; height:15px; stroke-width:3 }
 .grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px 15px }
+@media (min-width:621px) {
+  .grid.stickers { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .grid.stickers .preview { aspect-ratio:1.5 }
+}
 .card { min-width:0 }
 .preview, .theater { display:block; width:100%; aspect-ratio:1; background:#1c2523; overflow:hidden; position:relative }
 .preview { border-radius:15px; cursor:zoom-in }

@@ -19,5 +19,10 @@ const cards = [
   ['17-together',5,['나도 보여 줘','친구 옆에 꼭 붙어서 같이 보고 싶을 때'],['Let me see too','When you want a peek over your friend’s shoulder'],['私にも見せて','友だちにくっついて一緒に眺めたいとき']],
   ['18-treat',5,['내 최애 간식','딱 하나 남은 최애 빵을 사 왔을 때'],['My favorite!','When you get the last one at the bakery'],['大好物！','パン屋さんで最後の一個が買えたとき']],
   ['19-secret',5,['우리만 아는 비밀','깜짝 선물을 슬쩍 보여 줄 때'],['Just between us','When you get a sneak peek at a surprise'],['ここだけの秘密','サプライズをこっそり見せるとき']],
-  ['20-got-you',5,['내가 잡아 줄게','친구가 마지막 순간에 구해 줬을 때'],['I’ve got you','When a friend saves you at the last second'],['つかまって！','ギリギリのところで友だちが助けてくれたとき']]
+  ['20-got-you',5,['내가 잡아 줄게','친구가 마지막 순간에 구해 줬을 때'],['I’ve got you','When a friend saves you at the last second'],['つかまって！','ギリギリのところで友だちが助けてくれたとき']],
+  ['21-clap',2,['박수 짝짝짝','친구의 첫 도전이나 멋진 솜씨에 박수를 보낼 때'],['Round of applause','For a first try or a job well done'],['拍手！','初挑戦や見事な腕前に拍手を送りたいとき'],true],
+  ['22-sweat',3,['어… 나야?','딴청 피우다가 갑자기 내 이름이 나왔을 때'],['Wait… me?','When you hear your name after zoning out'],['えっ、私？','ぼんやりしていたら急に名前を呼ばれたとき'],true],
+  ['23-shades',1,['난 못 봤어','친구의 귀여운 실수를 슬쩍 못 본 척할 때'],['I saw nothing','When you let a friend’s little slip go unnoticed'],['見てないよ','友だちのちょっとした失敗を見なかったことにするとき'],true],
+  ['24-hug',5,['꼬옥','긴 하루를 보낸 사람을 말없이 안아 주고 싶을 때'],['Big hug','When someone’s had a long day and needs a hug'],['ぎゅっ','長い一日を終えた人をそっと抱きしめたいとき'],true],
+  ['25-highfive',2,['우리 해냈다!','같이 해냈을 때도, 서로 통했을 때도'],['High five!','When you pull it off together or have the same idea'],['ハイタッチ！','一緒にやり遂げたときも、息がぴったり合ったときも'],true]
 ];

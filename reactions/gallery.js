@@ -98,6 +98,7 @@ function show(group) {
   for (const video of videos) video.pause();
   videos.clear();
   grid.replaceChildren();
+  grid.classList.toggle('stickers',group === 6);
   selected = group === 6 ? cards.filter(isSticker) : group ? cards.filter(card => card[1] === group) : cards;
   filters.forEach((button,i) => button.setAttribute('aria-pressed',String(i === group)));
   selected.forEach((card,i) => {
@@ -142,7 +143,8 @@ function motionLabel() {
   motion.append(playing ? msg('모두 멈춤','Pause all','すべて停止') : msg('모두 재생','Play all','すべて再生'));
 }
 labels.forEach((label,i) => {
-  const button = create('button','',label + (i === 0 ? ' ' + cards.length : ''));
+  const count = i === 0 ? cards.length : i === 6 ? cards.filter(isSticker).length : 0;
+  const button = create('button','',label + (count ? ' ' + count : ''));
   button.onclick = () => {
     show(i);
     if (location.protocol !== 'file:') {
