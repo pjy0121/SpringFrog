@@ -8,7 +8,7 @@ const cards = [
   ['06-oops',3,['아니, 잠깐만','한 모금 마시려다 제대로 물 먹었을 때'],['Wait, what?!','When all you wanted was a sip'],['ちょっと待って','ひと口飲むだけのはずだったのに']],
   ['07-what',1,['그게 무슨 소리야?','나만 농담을 이해 못 했을 때'],['Come again?','When everyone gets the joke except you'],['どういうこと？','自分だけ冗談がわからなかったとき']],
   ['08-monday',3,['월요일이 왔다','주말이 눈 깜짝할 새 끝났을 때'],['Monday hit me','When the weekend disappears in a blink'],['月曜が来た','まばたきの間に週末が終わったとき']],
-  ['09-biscuit',2,['쿠키는 내 거!','간식 하나를 두고 둘 다 눈이 반짝일 때'],['That one’s mine!','When you both spot the last cookie'],['そのクッキーは私の！','最後の一枚をふたりで狙うとき']],
+  ['09-biscuit',2,['쿠키는 내 거!','둘 다 한 발도 물러서지 않을 때'],['That one’s mine!','When neither of you will give an inch'],['ゆずれない！','お互い一歩も引かないとき'],true],
   ['10-shield',3,['일단 우산부터','물벼락이 눈앞에 보일 때'],['Shields up!','When you can see the splash coming'],['まずは傘！','水しぶきが飛んできそうなとき']],
   ['11-dash',2,['지금 간다!','친구가 먼저 도착했다고 할 때'],['On my way!','When your friend is already there'],['今行く！','友だちから「もう着いたよ」と連絡が来たとき']],
   ['12-enough',4,['이건 또 뭐야!','퇴근 직전에 할 일이 하나 더 생겼을 때'],['Oh, come on!','When one last task lands just before you leave'],['今度は何！','帰る直前に仕事がまた増えたとき']],

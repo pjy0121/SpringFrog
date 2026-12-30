@@ -7,9 +7,9 @@ const lang = ['ko','en','ja'].includes(picked) ? picked : /bot|crawl|spider|Yeti
 const col = ['ko','en','ja'].indexOf(lang);
 const msg = (ko,en,ja) => [ko,en,ja][col];
 const labels = msg(
-  ['전체','구경·눈치','신남','당황','정색·퇴장','다정함'],
-  ['All','Watching','Excited','Oops','Over it','Sweet'],
-  ['すべて','チラ見','うれしい','びっくり','もう無理','ほっこり']
+  ['전체','구경·눈치','신남','당황','정색·퇴장','다정함','투명 짤'],
+  ['All','Watching','Excited','Oops','Over it','Sweet','Stickers'],
+  ['すべて','チラ見','うれしい','びっくり','もう無理','ほっこり','背景透過']
 );
 const grid = byId('grid'), viewer = byId('viewer'), motion = byId('motion');
 const icon = document.querySelector('.bundle svg');
@@ -27,12 +27,13 @@ document.title = title;
 say('title',title);
 say('brand',msg('봄개구리','SpringFrog','春カエル'));
 say('intro',msg('마음에 드는 짤을 눌러 크게 보고 저장하세요.','Pick a reaction to see it up close and save it.','好きなリアクションをタップして、拡大・保存できます。'));
-say('pack',msg('GIF 20개 받기','Get all 20 GIFs','GIF 20点を保存'));
-say('credit',msg('09번은 게임 캐릭터를 코드로 움직여 만들었어요. 나머지는 봄개구리 AI 단편과 예고편에서 골랐어요.','No. 09 was animated in code with game sprites. The others come from SpringFrog AI shorts and trailers.','09はゲームのキャラクターをコードで動かしました。ほかは春カエルのAIショートと予告編から選びました。'));
+say('pack',msg('GIF '+cards.length+'개 받기','Get all '+cards.length+' GIFs','GIF '+cards.length+'点を保存'));
+say('credit',msg('투명 짤은 봄개구리 게임 캐릭터와 Google Flow로 만들었어요. 나머지는 봄개구리 AI 단편과 예고편에서 골랐어요.','Transparent stickers were made with SpringFrog game characters and Google Flow. Other clips are from our AI shorts and trailers.','背景透過スタンプはゲームのキャラクターとGoogle Flowで制作しました。ほかは春カエルのAIショートと予告編から選びました。'));
+const isSticker = card => card[5] === true;
 for (const a of document.querySelectorAll('nav a')) {
   const params = new URLSearchParams(query);
   params.set('lang',a.lang);
-  a.href = '?' + params;
+  a.href = '?' + params + location.hash;
   if (a.lang === lang) a.setAttribute('aria-current','page');
 }
 query.set('lang',lang);
@@ -60,6 +61,7 @@ function download(card,type,compact) {
 }
 function clip(card) {
   const video = create('video');
+  if (isSticker(card)) video.classList.add('sticker');
   video.loop = video.playsInline = video.muted = video.defaultMuted = true;
   video.preload = 'none';
   video.poster = file(card,'jpg');
@@ -96,7 +98,7 @@ function show(group) {
   for (const video of videos) video.pause();
   videos.clear();
   grid.replaceChildren();
-  selected = group ? cards.filter(card => card[1] === group) : cards;
+  selected = group === 6 ? cards.filter(isSticker) : group ? cards.filter(card => card[1] === group) : cards;
   filters.forEach((button,i) => button.setAttribute('aria-pressed',String(i === group)));
   selected.forEach((card,i) => {
     const [name,when] = caption(card);
@@ -127,7 +129,9 @@ function openCard(index) {
   video.removeAttribute('aria-hidden');
   video.ariaLabel = name;
   byId('theater').replaceChildren(video);
-  byId('formats').replaceChildren(...['gif','jpg','mp4'].map(type => download(card,type,false)));
+  const types = isSticker(card) ? ['gif','webp','jpg','mp4'] : ['gif','jpg','mp4'];
+  byId('formats').replaceChildren(...types.map(type => download(card,type,false)));
+  say('opacity',isSticker(card) ? msg('GIF와 WebP는 배경이 투명해요.','GIF and WebP have a transparent background.','GIFとWebPは背景が透明です。') : '');
   if (!viewer.open) viewer.showModal();
   sync();
   start(video);
@@ -138,8 +142,14 @@ function motionLabel() {
   motion.append(playing ? msg('모두 멈춤','Pause all','すべて停止') : msg('모두 재생','Play all','すべて再生'));
 }
 labels.forEach((label,i) => {
-  const button = create('button','',label + (i === 0 ? ' 20' : ''));
-  button.onclick = () => show(i);
+  const button = create('button','',label + (i === 0 ? ' ' + cards.length : ''));
+  button.onclick = () => {
+    show(i);
+    if (location.protocol !== 'file:') {
+      history.replaceState(null,'',location.pathname+location.search+(i===6?'#stickers':''));
+      for (const a of document.querySelectorAll('nav a')) a.hash = location.hash;
+    }
+  };
   filters.push(button);
   byId('filters').append(button);
 });
@@ -159,4 +169,6 @@ viewer.onkeydown = e => {
 };
 document.addEventListener('visibilitychange',sync);
 motionLabel();
-show(0);
+show(location.hash === '#stickers' ? 6 : 0);
+const entry = selected.findIndex(card => '#'+card[0].slice(0,2) === location.hash);
+if (entry >= 0) openCard(entry);
