@@ -115,6 +115,7 @@ h1, h2, h3 { font-family: "Maplestory", sans-serif; font-weight: 400; margin: 0;
 .friends-bg { width: 100%; aspect-ratio: 1376 / 768; object-fit: cover; }
 .friends::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 50%); }
 .friends-copy { position: absolute; z-index: 2; left: var(--pad); top: 50%; transform: translateY(-50%); max-width: 380px; }
+.friends-copy .reaction-link { margin-top: 20px; }
 .friends-copy h2 { font-size: clamp(32px, 4vw, 56px); }
 .closing-bg { width: 100%; height: min(86vh, 760px); object-fit: cover; object-position: 70% center; }
 .closing::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.45) 34%, rgba(0,0,0,0) 56%); }

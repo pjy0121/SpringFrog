@@ -151,6 +151,7 @@
         <p class="kicker">CHARACTERS</p>
         <h2><span lang="ko">캐릭터 13종</span><span lang="en">13 characters</span><span lang="ja">キャラクター13種</span></h2>
         <p class="sub"><span lang="ko">봄개구리와 친구들 가운데 마음에 드는 캐릭터를 골라 올라가요.</span><span lang="en">SpringFrog or a friend: pick your favorite and start climbing.</span><span lang="ja">春カエルと仲間たちの中から、お気に入りのキャラクターを選んで登ろう。</span></p>
+        <a class="btn btn-line reaction-link" href="reactions/index.html"><span lang="ko">짤방 모음 보기</span><span lang="en">Reaction GIFs</span><span lang="ja">リアクション集</span></a>
       </div>
     </section>
 
@@ -187,6 +188,14 @@
   <script src="static/site/stores.js"></script>
   <script>
     (function () {
+      var reactionLink = document.querySelector('.reaction-link');
+      var args = new URLSearchParams();
+      var source = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign'].forEach(function (k) {
+        if (/^[a-z0-9_-]{1,40}$/.test(source.get(k) || '')) args.set(k,source.get(k));
+      });
+      args.set('lang', document.documentElement.lang);
+      reactionLink.href = 'reactions/index.html?' + args;
       var nav = document.getElementById('nav');
       function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
       onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
