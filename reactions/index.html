@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>봄개구리 짤방 모음</title>
-  <meta name="description" content="도토리를 먹으며 구경하는 다람쥐부터 우산을 펼치는 봄개구리까지. 마음에 드는 짤을 GIF, 사진, 짧은 영상으로 저장하세요.">
+  <meta name="description" content="봄개구리 캐릭터 짤방 119개를 상황과 캐릭터로 검색해 보세요. 투명 짤은 GIF와 WebP로 저장할 수 있어요.">
   <meta name="theme-color" content="#0c1010">
   <link rel="icon" href="../static/AppIcon.png">
   <link rel="stylesheet" href="gallery.css">
@@ -22,14 +22,28 @@
         <h1 id="title">봄개구리 짤방 모음</h1>
         <p id="intro">마음에 드는 짤을 눌러 크게 보고 저장하세요.</p>
       </div>
-      <a class="bundle" download href="springfrog-gif.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="pack">GIF 25개 받기</span><small>ZIP</small></a>
+      <button class="bundle" type="button" aria-haspopup="dialog" aria-controls="bundles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="pack">상황별 GIF 받기</span><small>ZIP</small></button>
     </div>
-    <div class="toolbar">
+    <section class="tools" aria-labelledby="title">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="search" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="grid">
+        </label>
+        <div class="toggles">
+          <button type="button" id="fresh" aria-pressed="false"></button>
+          <button type="button" id="stickers" aria-pressed="false"></button>
+        </div>
+      </div>
       <div class="filters" id="filters" role="group"></div>
+    </section>
+    <div class="results">
+      <div><span role="status" id="total" aria-live="polite"></span> <button type="button" id="clear" hidden></button></div>
       <button id="motion" type="button"></button>
     </div>
     <div class="grid" id="grid"></div>
-    <noscript>짤을 보려면 JavaScript를 켜 주세요. <a href="springfrog-gif.zip">GIF ZIP</a></noscript>
+    <p id="empty" hidden></p>
+    <noscript>짤을 보려면 JavaScript를 켜 주세요. <a href="springfrog-gif.zip">기존 25개 GIF ZIP</a></noscript>
     <p class="credit" id="credit"></p>
   </main>
   <dialog id="viewer" aria-labelledby="name" aria-describedby="example">
@@ -45,6 +59,15 @@
     </div>
     <p id="opacity"></p>
     <div id="formats"></div>
+  </dialog>
+  <dialog id="bundles" aria-labelledby="bundle-title">
+    <div class="dialogtop">
+      <h2 id="bundle-title"></h2>
+      <form method="dialog"><button id="done" class="circle" autofocus>×</button></form>
+    </div>
+    <p id="bundle-help"></p>
+    <div id="packs"></div>
+    <a id="original" download href="springfrog-gif.zip"></a>
   </dialog>
 </body>
 </html>
