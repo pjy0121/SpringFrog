@@ -45,6 +45,8 @@ test('미리보기·HEAD·중복 요청·재시도·철회', async () => {
   await run(new Request(url, {method:'HEAD'}))
   await run(new Request(url + 'a', {headers:{accept:'image/png'}}))
   await run(new Request(url, {headers:{accept:'*/*'}}))
+  await run(new Request(url, {headers:{accept:'image/avif,image/webp,*/*'}}))
+  await run(new Request(url, {headers:{accept:'text/html,image/png'}}))
   await run(new Request(url, {headers:{accept:'image/png', 'sec-purpose':'prefetch'}}))
   await run(new Request(url, {headers:{accept:'text/html,image/webp', 'sec-fetch-dest':'document'}}))
   assert.equal(await admin('status'), 'unknown')
